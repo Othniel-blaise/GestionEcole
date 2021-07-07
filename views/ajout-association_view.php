@@ -38,7 +38,7 @@
                   </div>
                   <div class="col-sm-4 mb-3 mb-sm-0">
                     <label for="id_fonction">Domaine Intervention <span style="color: red">*</span></label>
-                    <select class="form-control" id="id_fonction" name="id_fonction" palceholder="Fonction">
+                    <select class="form-control select-domaine" id="id_fonction" name="id_fonction[]" palceholder="Fonction" multiple="multiple">
                       <option value=""></option>
                      <?php foreach ($listeDesDomaines as $key => $Domaine): ?>
                             <option value="<?=$Domaine['ID_DOMAINE']?>"><?=$Domaine['LIBELLE_DOMAINE']?></option>
@@ -220,3 +220,12 @@
   </div>
 
 <?php include('includes/footer.php')?>
+
+<script>
+$(document).ready(function() {
+    $('.select-domaine').select2({
+        maximumSelectionLength: 3,
+        language: "fr"
+    });
+});
+</script>
