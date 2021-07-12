@@ -21,6 +21,7 @@ if (isset($_POST['modifyPhoto'])) {
  				if ($resultat) {
  					Utilisateur::updateUserPhoto($cheminAvatar, $id_user);
  					$success = "Votre photo a été modifié avec success";
+					 redirect('modify-photo');
  				} else{
  					$erreur = " Erreur durant l'importation de votre photo";
  				}

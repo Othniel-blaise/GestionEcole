@@ -5,8 +5,8 @@
  */
 class Fonction
 {
-    public $ID_DIRECTION;
-    PUBLIC $LIBELLE_DIRECTION;
+    public $ID_FONCTION;
+    PUBLIC $LIBELLE_FONCTION;
     
     function __construct($ID_FONCTION)
     {
@@ -74,7 +74,7 @@ class Fonction
 
         }else
         {
-            echo 'Direction1 INEXISTANT';
+            echo 'DIRECTION INEXISTANT';
         }
 
     }

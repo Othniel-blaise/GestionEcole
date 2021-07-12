@@ -9,6 +9,7 @@
 if (isset($_GET['delete1'])) {
 
  Role::SUPPRIMER_ROLE($_GET['delete1']);
+ redirect('liste-role-fonction-direction');
 
 }
  $resultats_role  = Role::LISTE_ROLE();
@@ -29,16 +30,12 @@ if (isset($_GET['delete1'])) {
      }
      
 }
-
-?>
-
-
-
-<?php 
+ 
 
 if (isset($_GET['delete2'])) {
 
  Direction::SUPPRIMER_DIRECTION($_GET['delete2']);
+ redirect('liste-role-fonction-direction');
 
 }
  $resultats_Direction  = Direction::LISTE_DIRECTION();
@@ -51,6 +48,7 @@ if (isset($_POST['AjoutDirection'])) {
      {
       Direction::AjoutDirection($nom_direction);
       $successD = "Ajouté avec success !!!";
+      redirect('liste-role-fonction-direction');
      }else{
 
         $erreurD = "Tous les champs doivent être remplis !!!";
@@ -58,13 +56,12 @@ if (isset($_POST['AjoutDirection'])) {
      }
      
 }
-?>
 
-<?php 
 
 if (isset($_GET['delete3'])) {
 
  Fonction::SUPPRIMER_FONCTION($_GET['delete3']);
+ redirect('liste-role-fonction-direction');
 
 }
  $resultats_Fonction  = Fonction::LISTE_FONCTION();
@@ -76,6 +73,7 @@ if (isset($_GET['delete3'])) {
      if (!empty($_POST['nom_fonction']) ) 
      {
       Fonction::AjoutFonction($nom_fonction);
+      redirect('liste-role-fonction-direction');
       $successF = "Ajouté avec success !!!";
      }else{
 

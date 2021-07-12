@@ -1,8 +1,8 @@
    <!-- Footer -->
-      <footer class="sticky-footer bg-white">
+   <footer class="sticky-footer bg-white">
         <div class="container my-auto">
           <div class="copyright text-center my-auto">
-            <span>Copyright &copy; Mairie de Port Bouet <?php echo date('d-m-Y'); ?> <br> N'DAH TASSI ANGE CONSTANT <br> NTAC</span>
+            <span> Copyright &copy; Mairie de Port Bouet <?php echo date('d-m-Y'); ?> <br> <a href="#">N'DAH TASSI ANGE CONSTANT </a><br> NTAC </span>
           </div>
         </div>
       </footer>
@@ -54,6 +54,8 @@
 
   <!-- Page level custom scripts -->
   <script src="assets/js/demo/datatables-demo.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
 
 </body>
 

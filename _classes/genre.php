@@ -5,20 +5,20 @@
  */
 class Genre
 {
-    public $ID_GENRE;
+    public $CODE_GENRE;
     PUBLIC $LIBELLE_GENRE;
     
-    function __construct($ID_GENRE)
+    function __construct($CODE_GENRE)
     {
         global $db;
 
-        $ID_GENRE = str_secur($ID_GENRE);
+        $CODE_GENRE = str_secur($CODE_GENRE);
 
-        $req = $db->fetch('SELECT * FROM GENRE WHERE ID_GENRE = ?', [$ID_GENRE], false);
+        $req = $db->fetch('SELECT * FROM GENRE WHERE CODE_GENRE = ?', [$CODE_GENRE], false);
         $data = $req;
 
-        $this->ID_GENRE = $ID_GENRE;
-        $this->ID_GENRE = $data['ID_GENRE'];
+        $this->CODE_GENRE = $CODE_GENRE;
+        $this->CODE_GENRE = $data['CODE_GENRE'];
         
     }
 
@@ -40,35 +40,35 @@ class Genre
 
     }
 
-    static function SUPPRIMER_GENRE($ID_GENRE)
+    static function SUPPRIMER_GENRE($CODE_GENRE)
     {
         global $db;
 
-        $ID_GENRE = str_secur($ID_GENRE);
+        $CODE_GENRE = str_secur($CODE_GENRE);
 
         $req = $db->fetch('
             DELETE 
             FROM GENRE  
-            WHERE ID_GENRE= ?
+            WHERE CODE_GENRE= ?
             ',
-            [$ID_GENRE], false);
+            [$CODE_GENRE], false);
         $data = $req;
         return $data;
     }
 
 
-     static function MODIFIER_GENRE($LIBELLE_GENRE, $ID_GENRE)
+     static function MODIFIER_GENRE($LIBELLE_GENRE, $CODE_GENRE)
     {
         global $db;
 
-        $ID_GENRE = str_secur($ID_GENRE);
+        $CODE_GENRE = str_secur($CODE_GENRE);
         $LIBELLE_GENRE = str_secur($LIBELLE_GENRE);
-        $curentGENRE = new GENRE($ID_GENRE);
+        $curentGENRE = new GENRE($CODE_GENRE);
 
-        if (($curentGENRE->ID_GENRE != null) )
+        if (($curentGENRE->CODE_GENRE != null) )
         {
            $reqProduct = $db->fetch('
-                UPDATE `GENRE` SET `ID_GENRE` = ?, `LIBELLE_GENRE` = ? WHERE `GENRE`.`ID_GENRE` = ?',[$LIBELLE_GENRE,], false);
+                UPDATE `GENRE` SET `CODE_GENRE` = ?, `LIBELLE_GENRE` = ? WHERE `GENRE`.`CODE_GENRE` = ?',[$LIBELLE_GENRE,], false);
 
             return $reqProduct;
 

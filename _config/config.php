@@ -43,7 +43,7 @@ define("WEBSITE_FACEBOOK_IMAGE", "");
 
 // DataBase informations
 define("DATABASE_HOST", "localhost");
-define("DATABASE_NAME", "bd_mairie_dacsph");
+define("DATABASE_NAME", "bd_mairie_dacph");
 define("DATABASE_USER", "root");
 define("DATABASE_PASSWORD", "");
 

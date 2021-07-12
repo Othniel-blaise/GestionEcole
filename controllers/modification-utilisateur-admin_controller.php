@@ -36,5 +36,5 @@ if ($_GET['id_user']) {
 $listeDesDirections=Direction::LISTE_DIRECTION();
 $listeDesRoles=Role::LISTE_ROLE();
 $listeDesFonctions=Fonction::LISTE_FONCTION();
-$listeDesSexe = Sexe::LISTE_SEXE();
+$listeDesGenre = genre::LISTE_GENRE();
 $utilisateur = new Utilisateur($id_user);

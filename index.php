@@ -25,5 +25,5 @@ if (in_array($pages.'_controller.php', $allPages)) {
     include_once 'views/'.$pages.'_view.php';
 
 } else {
-    echo 'ERREUR 404 ';
+    redirect('404');
 }

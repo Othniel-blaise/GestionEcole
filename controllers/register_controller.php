@@ -55,4 +55,4 @@
 $listeDesRoles = Role::LISTE_ROLE();
 $listeDesDirections=Direction::LISTE_DIRECTION();
 $listeDesFonctions=Fonction::LISTE_FONCTION();
-$listeDesSexe = Sexe::LISTE_SEXE();
+$listeDesgenre = Genre::LISTE_GENRE();

@@ -5,20 +5,20 @@
  */
 class Localite
 {
-    public $ID_LOCALITE;
+    public $CODE_LOCALITE;
     PUBLIC $LIBELLE_LOCALITE;
     
-    function __construct($ID_LOCALITE)
+    function __construct($CODE_LOCALITE)
     {
         global $db;
 
-        $ID_LOCALITE = str_secur($ID_LOCALITE);
+        $CODE_LOCALITE = str_secur($CODE_LOCALITE);
 
-        $req = $db->fetch('SELECT * FROM LOCALITE WHERE ID_LOCALITE = ?', [$ID_LOCALITE], false);
+        $req = $db->fetch('SELECT * FROM LOCALITE WHERE CODE_LOCALITE = ?', [$CODE_LOCALITE], false);
         $data = $req;
 
-        $this->ID_LOCALITE = $ID_LOCALITE;
-        $this->ID_LOCALITE = $data['ID_LOCALITE'];
+        $this->CODE_LOCALITE = $CODE_LOCALITE;
+        $this->CODE_LOCALITE = $data['CODE_LOCALITE'];
         
     }
 
@@ -40,35 +40,35 @@ class Localite
 
     }
 
-    static function SUPPRIMER_LOCALITE($ID_LOCALITE)
+    static function SUPPRIMER_LOCALITE($CODE_LOCALITE)
     {
         global $db;
 
-        $ID_LOCALITE = str_secur($ID_LOCALITE);
+        $CODE_LOCALITE = str_secur($CODE_LOCALITE);
 
         $req = $db->fetch('
             DELETE 
             FROM LOCALITE  
-            WHERE ID_LOCALITE= ?
+            WHERE CODE_LOCALITE= ?
             ',
-            [$ID_LOCALITE], false);
+            [$CODE_LOCALITE], false);
         $data = $req;
         return $data;
     }
 
 
-     static function MODIFIER_LOCALITE($LIBELLE_LOCALITE, $ID_LOCALITE)
+     static function MODIFIER_LOCALITE($LIBELLE_LOCALITE, $CODE_LOCALITE)
     {
         global $db;
 
-        $ID_LOCALITE = str_secur($ID_LOCALITE);
+        $CODE_LOCALITE = str_secur($CODE_LOCALITE);
         $LIBELLE_LOCALITE = str_secur($LIBELLE_LOCALITE);
-        $curentLOCALITE = new LOCALITE($ID_LOCALITE);
+        $curentLOCALITE = new LOCALITE($CODE_LOCALITE);
 
-        if (($curentLOCALITE->ID_LOCALITE != null) )
+        if (($curentLOCALITE->CODE_LOCALITE != null) )
         {
            $reqProduct = $db->fetch('
-                UPDATE `LOCALITE` SET `ID_LOCALITE` = ?, `LIBELLE_LOCALITE` = ? WHERE `LOCALITE`.`ID_LOCALITE` = ?',[$LIBELLE_LOCALITE,], false);
+                UPDATE `LOCALITE` SET `CODE_LOCALITE` = ?, `LIBELLE_LOCALITE` = ? WHERE `LOCALITE`.`CODE_LOCALITE` = ?',[$LIBELLE_LOCALITE,], false);
 
             return $reqProduct;
 

@@ -20,6 +20,7 @@
 
   <!-- Custom styles for this page -->
   <link href="assets/vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
 </head>
 
@@ -92,21 +93,23 @@
 
       <li class="nav-item">
         <a class="nav-link" href="liste-utilisateur">
-          <i class="fas fa-fw fa-file"></i>
+          <i class="fas fa-fw fa-folder-open"></i>
           <span>Documents</span></a>
       </li>
 
       <!-- Nav Item - Pages Collapse Menu -->
       <li class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
-          <i class="fas fa-fw fa-handshake"></i>
-          <span>Domaine Intervention</span>
+          <i class="fas fa-fw fa-search"></i>
+          <span>Recherche</span>
         </a>
         <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
           <div class="bg-white py-2 collapse-inner rounded">
-            <h6 class="collapse-header">Custom Components:</h6>
-            <a class="collapse-item" href="buttons.html">Ajouter une association</a>
-            <a class="collapse-item" href="cards.html">Liste des associations</a>
+            <h6 class="collapse-header">RECHERCHE PAR :</h6>
+            <a class="collapse-item" href="recherche-domaine">Domaine</a>
+            <a class="collapse-item" href="recherche-localite">Localité</a>
+            <a class="collapse-item" href="recherche-type-association">Type Association</a>
+            <a class="collapse-item" href="recherche-multiple">Multiple</a>
           </div>
         </div>
       </li>
@@ -115,7 +118,7 @@
       <li class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities" aria-expanded="true" aria-controls="collapseUtilities">
           <i class="fas fa-fw fa-wrench"></i>
-          <span>Localité</span>
+          <span>Activités</span>
         </a>
         <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
           <div class="bg-white py-2 collapse-inner rounded">
@@ -140,19 +143,20 @@
       <!-- Nav Item - Pages Collapse Menu -->
       <li class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages" aria-expanded="true" aria-controls="collapsePages">
-          <i class="fas fa-fw fa-folder"></i>
+          <i class="fas fa-fw fa-users"></i>
           <span>Membres</span>
         </a>
         <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
           <div class="bg-white py-2 collapse-inner rounded">
-            <h6 class="collapse-header">Liste des membres:</h6>
+            <h6 class="collapse-header">Ajouter un membre</h6>
             <a class="collapse-item" href="#">Du Bureau</a>
             <a class="collapse-item" href="#">Fondateurs</a>
             <a class="collapse-item" href="#">Au Commissaires Comptes</a>
             <div class="collapse-divider"></div>
-            <h6 class="collapse-header">Other Pages:</h6>
-            <a class="collapse-item" href="404.html">404 Page</a>
-            <a class="collapse-item" href="blank.html">Blank Page</a>
+            <h6 class="collapse-header">Liste des membres:</h6>
+            <a class="collapse-item" href="#">Du Bureau</a>
+            <a class="collapse-item" href="#">Fondateurs</a>
+            <a class="collapse-item" href="#">Commissaires Comptes</a>
           </div>
         </div>
       </li>
@@ -223,7 +227,7 @@
                     <input type="text" class="form-control bg-light border-0 small" placeholder="Search for..." aria-label="Search" aria-describedby="basic-addon2">
                     <div class="input-group-append">
                       <button class="btn btn-primary" type="button">
-                        <i class="fas fa-search fa-sm"></i>
+                        <i class="fas fa-search fa-pulse fa-sm"></i>
                       </button>
                     </div>
                   </div>
@@ -241,24 +245,24 @@
               <!-- Dropdown - User Information -->
               <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
                 <a class="dropdown-item" href="Profil">
-                  <i class="fas fa-user fa-sm fa-fw mr-2"></i>
+                  <i class="fas fa-user fa-pulse fa-sm fa-fw mr-2"></i>
                   Profil
                 </a>
                 <a class="dropdown-item" href="modification-utilisateur?id_user=<?=$_SESSION['ID_USER']?>">
-                  <i class="fas fa-cogs fa-sm fa-fw mr-2 "></i>
+                <i class="fas fa-cog fa-pulse"></i>
                   Paramètres
                 </a>
                 <a class="dropdown-item" href="modify-password?id_user=<?=$_SESSION['ID_USER']?>">
-                  <i class="fas fa-edit fa-sm fa-fw mr-2 "></i>
+                  <i class="fas fa-edit fa-pulse fa-sm fa-fw mr-2 "></i>
                   Changement du mot de passe
                 </a>
                 <a class="dropdown-item" href="modify-photo?id_user=<?= $_SESSION['ID_USER']?>">
-                  <i class="fas fa-edit fa-sm fa-fw mr-2 "></i>
+                  <i class="fas fa-images fa-pulse fa-sm fa-fw mr-2 "></i>
                   Modifier la Photo de Profil
                 </a>
                 <div class="dropdown-divider"></div>
                 <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
-                  <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 "></i>
+                  <i class="fas fa-sign-out-alt fa-pulse fa-pulse fa-sm fa-fw mr-2 "></i>
                   Se déconnecter
                 </a>
               </div>

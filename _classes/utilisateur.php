@@ -5,7 +5,7 @@ class Utilisateur
 {
     public  $id_user;
     public  $id_role;
-    public  $id_sexe;
+    public  $code_genre;
     public  $id_direction;
     public  $id_fonction;
     public  $nom_user;
@@ -28,7 +28,7 @@ class Utilisateur
 
         $this->ID_USER = $ID_USER;
         $this->ID_ROLE = $data['ID_ROLE'];
-        $this->ID_SEXE = $data['ID_SEXE'];
+        $this->CODE_GENRE = $data['CODE_GENRE'];
         $this->ID_DIRECTION= $data['ID_DIRECTION'];
         $this->ID_FONCTION= $data['ID_FONCTION'];
         $this->NOM_USER= $data['NOM_USER'];
@@ -61,11 +61,11 @@ class Utilisateur
 
    
     //Ajouter un utilisateur
-    static function addNewUtilisateur($id_role, $id_sexe, $id_direction, $id_fonction, $nom_user, $prenom_user, $matricule_user, $email_user, $numero_user, $login_user, $avatar, $mot_de_passe) {
+    static function addNewUtilisateur($id_role, $code_genre, $id_direction, $id_fonction, $nom_user, $prenom_user, $matricule_user, $email_user, $numero_user, $login_user, $avatar, $mot_de_passe) {
 
         global $db;
 
-        $req = $db->fetch('INSERT INTO utilisateur (ID_ROLE, ID_SEXE, ID_DIRECTION, ID_FONCTION, NOM_USER, PRENOM_USER, MATRICULE_USER, EMAIL_USER, NUMERO_USER, LOGIN_USER, PHOTO_USER, MOT_DE_PASSE) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)', [$id_role, $id_sexe, $id_direction, $id_fonction, $nom_user, $prenom_user, $matricule_user, $email_user, $numero_user, $login_user, $avatar, $mot_de_passe], false);
+        $req = $db->fetch('INSERT INTO utilisateur (ID_ROLE, CODE_GENRE, ID_DIRECTION, ID_FONCTION, NOM_USER, PRENOM_USER, MATRICULE_USER, EMAIL_USER, NUMERO_USER, LOGIN_USER, PHOTO_USER, MOT_DE_PASSE) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)', [$id_role, $id_sexe, $id_direction, $id_fonction, $nom_user, $prenom_user, $matricule_user, $email_user, $numero_user, $login_user, $avatar, $mot_de_passe], false);
         return $req;
 
     }
@@ -90,16 +90,7 @@ class Utilisateur
         return $req;
     }
 
-    //Rechercher un agent par son matricule
-    static function getUtilisateurByMatricule($matricule) {
-
-        global $db;
-        $matricule = str_secur($matricule);
-
-        $req = $db->fetch('SELECT * FROM utilisateur WHERE MATRICULE_USER = ?', [$matricule], false);
-        return $req;
-    }
-
+// LA LISTE DES UTILISATEUR
         static function getUtilisateurById($id_user) {
 
         global $db;
@@ -109,7 +100,7 @@ class Utilisateur
         return $req;
     }
 
-
+//LISTE DES UTILISATEUR A TRAVERS LEUR ROLE, DIRECTION, FONCTION
 
     static function getUtilisateurRole($userAccount) {
 
@@ -118,6 +109,15 @@ class Utilisateur
 
         $req = $db->fetch('SELECT * FROM utilisateur,role,direction,fonction WHERE login_user = ? AND utilisateur.ID_ROLE=role.id_role AND utilisateur.ID_DIRECTION=direction.ID_DIRECTION AND utilisateur.ID_FONCTION=fonction.ID_FONCTION',
          [$userAccount], false);
+        return $req;
+    }
+// RECHERCHE D'UN UTILISATEUR PAR SON MATRICULE
+    static function getUtilisateurByMatricule($matricule) {
+
+        global $db;
+        $matricule = str_secur($matricule);
+
+        $req = $db->fetch('SELECT * FROM utilisateur WHERE MATRICULE_USER = ?', [$matricule], false);
         return $req;
     }
 
@@ -139,7 +139,7 @@ class Utilisateur
         return $data;
     }
  //Mettre a jour un users
-    static function updateUtilisateurInfos($id_sexe, $id_direction, $id_fonction, $nom_user, $prenom_user, $matricule_user, $email_user, $numero_user, $login_user,$id_user)
+    static function updateUtilisateurInfos($code_genre, $id_direction, $id_fonction, $nom_user, $prenom_user, $matricule_user, $email_user, $numero_user, $login_user,$id_user)
     {
         global $db;
 
@@ -150,7 +150,7 @@ class Utilisateur
         if (($curentUser->MATRICULE_USER != null) )
         {
            $reqProduct = $db->fetch('
-                UPDATE `utilisateur` SET `ID_SEXE` = ?, `ID_DIRECTION` = ?, `ID_FONCTION` = ?, `NOM_USER` = ?, `PRENOM_USER` = ?, `EMAIL_USER` = ?, `NUMERO_USER` = ? WHERE `utilisateur`.`ID_USER` = ?',[$id_sexe, $id_direction, $id_fonction, $nom_user, $prenom_user, $email_user, $numero_user, $id_user], false);
+                UPDATE `utilisateur` SET `CODE_GENRE` = ?, `ID_DIRECTION` = ?, `ID_FONCTION` = ?, `NOM_USER` = ?, `PRENOM_USER` = ?, `EMAIL_USER` = ?, `NUMERO_USER` = ? WHERE `utilisateur`.`ID_USER` = ?',[$id_sexe, $id_direction, $id_fonction, $nom_user, $prenom_user, $email_user, $numero_user, $id_user], false);
 
             return $reqProduct;
 
@@ -160,8 +160,8 @@ class Utilisateur
         }
 
     }
-
-        static function updateUtilisateurInfosByAdmin($id_role, $id_sexe, $id_direction, $id_fonction, $nom_user, $prenom_user, $matricule_user, $email_user, $numero_user, $login_user,$id_user)
+// MODIFICATION D'UN UTILISATEUR PAR LE ADMIN
+        static function updateUtilisateurInfosByAdmin($id_role, $code_genre, $id_direction, $id_fonction, $nom_user, $prenom_user, $matricule_user, $email_user, $numero_user, $login_user,$id_user)
     {
         global $db;
 
@@ -172,7 +172,7 @@ class Utilisateur
         if (($curentUser->MATRICULE_USER != null) )
         {
            $reqProduct = $db->fetch('
-                UPDATE `utilisateur` SET `ID_ROLE` = ?, `ID_SEXE` = ?, `ID_DIRECTION` = ?, `ID_FONCTION` = ?, `NOM_USER` = ?, `PRENOM_USER` = ?, `EMAIL_USER` = ?, `NUMERO_USER` = ? WHERE `utilisateur`.`ID_USER` = ?',[$id_role, $id_sexe, $id_direction, $id_fonction, $nom_user, $prenom_user, $email_user, $numero_user, $id_user], false);
+                UPDATE `utilisateur` SET `ID_ROLE` = ?, `CODE_GENRE` = ?, `ID_DIRECTION` = ?, `ID_FONCTION` = ?, `NOM_USER` = ?, `PRENOM_USER` = ?, `EMAIL_USER` = ?, `NUMERO_USER` = ? WHERE `utilisateur`.`ID_USER` = ?',[$id_role, $id_sexe, $id_direction, $id_fonction, $nom_user, $prenom_user, $email_user, $numero_user, $id_user], false);
 
             return $reqProduct;
 
@@ -182,7 +182,7 @@ class Utilisateur
         }
 
     }
-
+// MODIFICATION DU MOT DE PASSE
     static function updateUserMdp($mot_de_passe, $id_user)
     {
         global $db;
@@ -225,94 +225,4 @@ class Utilisateur
 
     }
 
-    //Mettre a jour un users
-    static function updateUserAgent($id, $usersname, $password, $email)
-    {
-        global $db;
-
-        $id = str_secur($id);
-        $usersname = str_secur($usersname);
-        $password = str_secur($password);
-        $email = str_secur($email);
-
-        $curentUser = new Users($id);
-
-        if (($curentUser->username != null) && ($curentUser->password != null) )
-        {
-            $password = hash('ripemd160', $password);
-            $reqProduct = $db->fetch('
-                UPDATE  users u
-                SET username = ?, password = ? , email = ?  
-                WHERE u.id = ?
-                ',[$usersname, $password, $id], false);
-
-            $data = $reqProduct;
-            echo 'mis a jour ok';
-            return $data;
-
-        }else
-        {
-            echo 'utilisateur inexsistant';
-        }
-
-    }
-
-    static function login($usersname, $password){
-
-        global $db;
-        $usersname = str_secur($usersname);
-        $password  = str_secur($password);
-
-        if(isset($usersname) && isset($password))
-        {
-            if(!empty($password) && !empty($password))
-            {
-
-                $password = hash('ripemd160', $password);
-                $curentUser = $db->fetch('SELECT level FROM users WHERE  username = ? AND password = ?', 
-                    [$usersname, $password], false);
-
-                $curentUser = $curentUser['level'];
-                
-                if (isset($curentUser) && $curentUser == 1 ){
-                    $_SESSION['type'] = '1';
-                    return 1;
-                }
-                if (isset($curentUser) && $curentUser == 2) {
-                    $_SESSION['type'] = '2';
-                    return 2;
-                }
-                if (isset($curentUser) && $curentUser == 3) {
-                    $_SESSION['type'] = '3';
-                    return 3;
-                }
-                if (!isset($curentUser) && $curentUser == '') {
-                 return 0;
-             }
-         }
-     }
-
- }
-
- static  function register($username,$level,$email,$password){
-
-    global $db;
-    $username = str_secur($username);
-    $password  = str_secur($password);
-    $email  = str_secur($email);
-    $level  = str_secur($level);
-
-    if(isset($username) && isset($password))
-    {
-        if(!empty($username) && !empty($password)){
-
-            $password = hash('ripemd160', $password);
-            $db->fetch('INSERT INTO users (username,email, password, level) VALUES (?,?,?,?)', [$username,$email, $password, $level]);
-
-            return 1;
-        }
-
-    }
-    return 0;
-}
 }

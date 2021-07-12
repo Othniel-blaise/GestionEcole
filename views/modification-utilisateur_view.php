@@ -72,8 +72,8 @@
                     <label for="id_sexe">Sexe</label>
                     <select class="form-control" id="id_sexe" name="id_sexe" palceholder="Sexe">
                      <option  value=""></option>
-                     <?php foreach ($listeDesSexe as $key => $sexe): ?>
-                            <option value="<?=$sexe['ID_SEXE']?>"><?=$sexe['LIBELLE_SEXE']?></option>
+                     <?php foreach ($listeDesGenre as $key => $genre): ?>
+                            <option value="<?=$genre['CODE_GENRE']?>"><?=$genre['LIBELLE_GENRE']?></option>
                      <?php endforeach ?>
                 
                   </select>

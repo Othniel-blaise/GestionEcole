@@ -5,20 +5,20 @@
  */
 class Poste
 {
-    public $ID_POSTE;
+    public $CODE_POSTE;
     PUBLIC $LIBELLE_POSTE;
     
-    function __construct($ID_POSTE)
+    function __construct($CODE_POSTE)
     {
         global $db;
 
-        $ID_POSTE = str_secur($ID_POSTE);
+        $CODE_POSTE = str_secur($CODE_POSTE);
 
-        $req = $db->fetch('SELECT * FROM POSTE WHERE ID_POSTE = ?', [$ID_POSTE], false);
+        $req = $db->fetch('SELECT * FROM POSTE WHERE CODE_POSTE = ?', [$CODE_POSTE], false);
         $data = $req;
 
-        $this->ID_POSTE = $ID_POSTE;
-        $this->ID_POSTE = $data['ID_POSTE'];
+        $this->CODE_POSTE = $CODE_POSTE;
+        $this->CODE_POSTE = $data['CODE_POSTE'];
         
     }
 
@@ -40,35 +40,35 @@ class Poste
 
     }
 
-    static function SUPPRIMER_POSTE($ID_POSTE)
+    static function SUPPRIMER_POSTE($CODE_POSTE)
     {
         global $db;
 
-        $ID_POSTE = str_secur($ID_POSTE);
+        $CODE_POSTE = str_secur($CODE_POSTE);
 
         $req = $db->fetch('
             DELETE 
             FROM POSTE  
-            WHERE ID_POSTE= ?
+            WHERE CODE_POSTE= ?
             ',
-            [$ID_POSTE], false);
+            [$CODE_POSTE], false);
         $data = $req;
         return $data;
     }
 
 
-     static function MODIFIER_POSTE($LIBELLE_POSTE, $ID_POSTE)
+     static function MODIFIER_POSTE($LIBELLE_POSTE, $CODE_POSTE)
     {
         global $db;
 
-        $ID_POSTE = str_secur($ID_POSTE);
+        $CODE_POSTE = str_secur($CODE_POSTE);
         $LIBELLE_POSTE = str_secur($LIBELLE_POSTE);
-        $curentPOSTE = new POSTE($ID_POSTE);
+        $curentPOSTE = new POSTE($CODE_POSTE);
 
-        if (($curentPOSTE->ID_POSTE != null) )
+        if (($curentPOSTE->CODE_POSTE != null) )
         {
            $reqProduct = $db->fetch('
-                UPDATE `POSTE` SET `ID_POSTE` = ?, `LIBELLE_POSTE` = ? WHERE `POSTE`.`ID_POSTE` = ?',[$LIBELLE_POSTE,], false);
+                UPDATE `POSTE` SET `CODE_POSTE` = ?, `LIBELLE_POSTE` = ? WHERE `POSTE`.`CODE_POSTE` = ?',[$LIBELLE_POSTE,], false);
 
             return $reqProduct;
 
