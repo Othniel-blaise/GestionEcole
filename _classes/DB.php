@@ -46,6 +46,7 @@ class DB{
      * @param array|null $values Optional values
      * @param bool $all Query with several rows or not
      * @return array|mixed Return data
+     *essai
      */
     public function fetch($request, $values = null, $all = true) {
         $results = self::exec($request, $values);

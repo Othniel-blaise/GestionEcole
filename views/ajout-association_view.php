@@ -63,7 +63,6 @@
                   <div class="col-sm-8 mb-3 mb-sm-0">
                     <label for="code_domaine">Domaine Intervention <span style="color: red">*</span></label>
                     <select class="form-control select-domaine" id="code_domaine" name="code_domaine[]" palceholder="Domaines" multiple="multiple">
-                      <option value=""></option>
                      <?php foreach ($listeDesDomaines as $key => $Domaine): ?>
                             <option value="<?=$Domaine['CODE_DOMAINE']?>"><?=$Domaine['LIBELLE_DOMAINE']?></option>
                      <?php endforeach ?>
