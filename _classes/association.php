@@ -76,6 +76,15 @@ class Association
 
 
     }
+    //nombre d'association
+    static function nombreAssociation() {
+        global $db;
+
+        $req = $db->fetch("SELECT COUNT(CODE_ASSOCIATION) AS nbrAssociation FROM association", [], true);
+        return $req;
+
+
+    }
     // VERIFICATION DACPH
 static function VERIFICATION_DACPH($dacph) {
 

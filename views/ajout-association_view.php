@@ -11,7 +11,7 @@
           <div class="col-lg-10">
             <div class="p-3">
               
-              <form class="user" method="post">
+              <form class="user" method="post" enctype="multipart/form-data">
               <?php 
                             if (isset($success)) 
                             {
@@ -118,91 +118,91 @@
                   <h4 class="h6 text-gray-900 mb-4 tex-center"><u><b>Création d'une association</b></u></h4>
                 <div class="form-group row">
                   <div class="col-sm-6 mb-3 mb-sm-0">
-                    <label for="nom_user">Membres du Bureau <span style="color: red">*</span> </label>
-                    <input type="file" class="form-control-file" id="nom_user" name="nom_user" placeholder="" value="<?php if(isset($nom_user)) { echo $nom_user; }?>">
+                    <label for="bureau">Membres du Bureau <span style="color: red">*</span> </label>
+                    <input type="file" class="form-control-file" id="bureau" name="bureau" placeholder="" value="<?php if(isset($nom_user)) { echo $nom_user; }?>">
                   </div>
                   <div class="col-sm-6 mb-3 mb-sm-0">
-                    <label for="prenom_user">Membres Fondateurs <span style="color: red">*</span></label>
-                    <input type="file" class="form-control-file" id="prenom_user" name="prenom_user" placeholder="" value="<?php if(isset($prenom_user)) { echo $prenom_user; }?>">
+                    <label for="fondateur">Membres Fondateurs <span style="color: red">*</span></label>
+                    <input type="file" class="form-control-file" id="fondateur" name="fondateur" placeholder="" value="<?php if(isset($prenom_user)) { echo $prenom_user; }?>">
                   </div>
                 </div>
                 <div class="form-group row">
                   <div class="col-sm-6 mb-3 mb-sm-0">
-                    <label for="nom_user">Commissariat aux Compte <span style="color: red">*</span></label>
-                    <input type="file" class="form-control-file" id="nom_user" name="nom_user" placeholder="" value="<?php if(isset($nom_user)) { echo $nom_user; }?>">
+                    <label for="commissaire">Commissariat aux Compte <span style="color: red">*</span></label>
+                    <input type="file" class="form-control-file" id="commissaire" name="commissaire" placeholder="" value="<?php if(isset($nom_user)) { echo $nom_user; }?>">
                   </div>
                   <div class="col-sm-6 mb-3 mb-sm-0">
-                    <label for="prenom_user">Procès Verbal A.G <span style="color: red">*</span></label>
-                    <input type="file" class="form-control-file" id="prenom_user" name="prenom_user" placeholder="" value="<?php if(isset($prenom_user)) { echo $prenom_user; }?>">
+                    <label for="verbal">Procès Verbal A.G <span style="color: red">*</span></label>
+                    <input type="file" class="form-control-file" id="verbal" name="verbal" placeholder="" value="<?php if(isset($prenom_user)) { echo $prenom_user; }?>">
                   </div>
                 </div>
                 <h4 class="h6 text-gray-900 mb-4 tex-center"><u><b>Formalisation d'une association</b></u></h4>
                 <div class="form-group row">
                   <div class="col-sm-6 mb-3 mb-sm-0">
-                    <label for="nom_user">Statuts & Règlement</label>
-                    <input type="file" class="form-control-file" id="nom_user" name="nom_user" placeholder="" value="<?php if(isset($nom_user)) { echo $nom_user; }?>">
+                    <label for="reglement">Statuts & Règlement</label>
+                    <input type="file" class="form-control-file" id="reglement" name="reglement" placeholder="" value="<?php if(isset($nom_user)) { echo $nom_user; }?>">
                   </div>
                   <div class="col-sm-6 mb-3 mb-sm-0">
-                    <label for="prenom_user">Récépissé du Ministère</label>
-                    <input type="file" class="form-control-file" id="prenom_user" name="prenom_user" placeholder="" value="<?php if(isset($prenom_user)) { echo $prenom_user; }?>">
+                    <label for="recepise">Récépissé du Ministère</label>
+                    <input type="file" class="form-control-file" id="recepise" name="recepise" placeholder="" value="<?php if(isset($prenom_user)) { echo $prenom_user; }?>">
                   </div>
                 </div>
                 <div class="form-group row">
                   <div class="col-sm-6 mb-3 mb-sm-0">
-                    <label for="nom_user">Procés Verbal d'Election</label>
-                    <input type="file" class="form-control-file" id="nom_user" name="nom_user" placeholder="" value="<?php if(isset($nom_user)) { echo $nom_user; }?>">
+                    <label for="election">Procés Verbal d'Election</label>
+                    <input type="file" class="form-control-file" id="election" name="election" placeholder="" value="<?php if(isset($nom_user)) { echo $nom_user; }?>">
                   </div>
                 </div>
                 <h4 class="h6 text-gray-900 mb-4 tex-center">ESPACE MEMBRE</h4>
                   <h4 class="h6 text-gray-900 mb-4 tex-center"><u><b>Président</b></u></h4>
                 <div class="form-group row">
                   <div class="col-sm-4 mb-3 mb-sm-0">
-                    <label for="prenom_user">Nom</label>
-                    <input type="text" class="form-control" id="prenom_user" name="prenom_user" placeholder="" value="<?php if(isset($prenom_user)) { echo $prenom_user; }?>">
+                    <label for="nomp">Nom</label>
+                    <input type="text" class="form-control" id="nomp" name="nomp" placeholder="" value="<?php if(isset($prenom_user)) { echo $prenom_user; }?>">
                   </div>
                   <div class="col-sm-4">
-                    <label for="matricule_user">Prénom</label>
-                    <input type="text" class="form-control " id="matricule_user" name="matricule_user"placeholder="" value="<?php 
+                    <label for="prenomp">Prénom</label>
+                    <input type="text" class="form-control " id="prenomp" name="prenomp"placeholder="" value="<?php 
                     if(isset($matricule_user)) { echo $matricule_user; }?>">
                   </div>
                   <div class="col-sm-4">
-                    <label for="numero_user">Numéro de Téléphone</label>
-                    <input type="tel" class="form-control " id="numero_user" name="numero_user" placeholder="" value="<?php if(isset($numero_user)) { echo $numero_user; }?>">
+                    <label for="nump">Numéro de Téléphone</label>
+                    <input type="tel" class="form-control " id="nump" name="nump" placeholder="" value="<?php if(isset($numero_user)) { echo $numero_user; }?>">
                   </div>
                 </div>
                 <div class="form-group row">
                   
                   <div class="col-sm-4 mb-3 mb-sm-0">
-                    <label for="nom_user">Email</label>
-                    <input type="email" class="form-control " id="email_user" name="email_user" placeholder="" value="<?php if(isset($email_user)) { echo $email_user; }?>">
+                    <label for="emailp">Email</label>
+                    <input type="email" class="form-control " id="emailp" name="emailp" placeholder="" value="<?php if(isset($email_user)) { echo $email_user; }?>">
                   </div>
                   <div class="col-sm-8 mb-3 mb-sm-0">
-                    <label for="nom_user">Photo de profil</label>
-                    <input type="file" class="form-control " id="email_user" name="email_user" placeholder="" value="">
+                    <label for="photop">Photo de profil</label>
+                    <input type="file" class="form-control " id="photop" name="photop" placeholder="" value="">
                   </div>
                   
                 </div>
                 <h4 class="h6 text-gray-900 mb-4 tex-center"><u><b>Secrétaire</b></u></h4>
                 <div class="form-group row">
                   <div class="col-sm-4 mb-3 mb-sm-0">
-                    <label for="prenom_user">Nom</label>
-                    <input type="text" class="form-control" id="prenom_user" name="prenom_user" placeholder="" value="<?php if(isset($prenom_user)) { echo $prenom_user; }?>">
+                    <label for="nom_se">Nom</label>
+                    <input type="text" class="form-control" id="nom_se" name="nom_se" placeholder="" value="<?php if(isset($prenom_user)) { echo $prenom_user; }?>">
                   </div>
                   <div class="col-sm-4">
-                    <label for="matricule_user">Prénom</label>
-                    <input type="text" class="form-control " id="matricule_user" name="matricule_user"placeholder="" value="<?php 
+                    <label for="prenom_se">Prénom</label>
+                    <input type="text" class="form-control " id="prenom_se" name="prenom_se"placeholder="" value="<?php 
                     if(isset($matricule_user)) { echo $matricule_user; }?>">
                   </div>
                   <div class="col-sm-4">
-                    <label for="numero_user">Numéro de Téléphone</label>
-                    <input type="tel" class="form-control " id="numero_user" name="numero_user" placeholder="" value="<?php if(isset($numero_user)) { echo $numero_user; }?>">
+                    <label for="num_se">Numéro de Téléphone</label>
+                    <input type="tel" class="form-control " id="num_se" name="num_se" placeholder="" value="<?php if(isset($numero_user)) { echo $numero_user; }?>">
                   </div>
                 </div>
                 <div class="form-group row">
                   
                   <div class="col-sm-4 mb-3 mb-sm-0">
-                    <label for="nom_user">Email</label>
-                    <input type="email" class="form-control " id="email_user" name="email_user" placeholder="" value="<?php if(isset($email_user)) { echo $email_user; }?>">
+                    <label for="email_se">Email</label>
+                    <input type="email" class="form-control " id="email_se" name="email_se" placeholder="" value="<?php if(isset($email_user)) { echo $email_user; }?>">
                   </div>
                 </div>
               </div>

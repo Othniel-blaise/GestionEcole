@@ -5,5 +5,6 @@ if ($_SESSION['LIBELLE_ROLE'] == "") {
 } 
 
 $nombreUser=utilisateur::nombreUtilisateur();
+$nombreAssociation = association::nombreAssociation();
 
  ?>
