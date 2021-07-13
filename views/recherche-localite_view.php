@@ -15,7 +15,7 @@ include('includes/header.php');
               <form method="post">
                  <div class="form-group row">
                  <div class="col-sm-4">
-                 <select class="form-control" id="id_fonction" name="id_fonction" palceholder="Fonction">
+                 <select class="form-control" id="CODE_LOCALITE" name="CODE_LOCALITE" palceholder="">
                       <option value="">Choisissez la Localité</option>
                      <?php foreach ($listeDesLocalites as $key => $Localite): ?>
                             <option value="<?=$Localite['ID_LOCALITE']?>"><?=$Localite['LIBELLE_LOCALITE']?></option>
@@ -24,7 +24,7 @@ include('includes/header.php');
                   </select>
                   </div>
                   <div class="col-sm-3 mb-2 mb-sm-0">
-                  <input type="submit"  class="btn btn-primary btn-user btn-block" name="AjoutRole" value="RECHERCHER">
+                  <input type="submit"  class="btn btn-primary btn-user btn-block" name="recherche" value="RECHERCHER">
                   </div>
                    <div class="col-sm-5 mb-3 mb-sm-0">
                   </div>
@@ -43,12 +43,12 @@ include('includes/header.php');
                   </thead>
                   <tbody>
                    <?php
-            foreach($resultats_role as $ligne) {
+            foreach($localite as $ligne) {
           ?>
               <tr>
-              <td><?php echo $ligne['ID_ROLE'] ?></td>
+              <td><?php echo $ligne['NOM_ASSOCIATION'] ?></td>
               <td>
-                <?php echo $ligne['LIBELLE_ROLE'] ?>
+                <?php echo $ligne['NOM_MEMBRE'] ?>
               </td>
               <th><center>
                 <a href="?delete1=<?=$ligne['ID_ROLE']?>" ><i style="color: red;" class="fa fa-trash"></i></a>

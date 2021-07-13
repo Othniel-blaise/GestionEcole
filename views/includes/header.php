@@ -86,7 +86,7 @@
       </li>
 
       <li class="nav-item">
-        <a class="nav-link" href="liste-utilisateur">
+        <a class="nav-link" href="liste-association">
           <i class="fas fa-fw fa-list"></i>
           <span>Liste des Associations</span></a>
       </li>

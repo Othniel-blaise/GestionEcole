@@ -23,21 +23,9 @@ include('includes/header.php');
                    </select>
                   </div>
                   <div class="col-sm-3 mb-2 mb-sm-0">
-                  <input type="submit"  class="btn btn-primary btn-user btn-block" name="AjoutRole" value="RECHERCHER">
+                  <input type="submit"  class="btn btn-primary btn-user btn-block" name="recherche" value="RECHERCHER">
                   </div>
                    <div class="col-sm-5 mb-3 mb-sm-0">
-                  <h5  class="btn btn btn-user btn-block">
-
-                        <?php 
-                            if (isset($successR)) 
-                            {
-                            echo'<div class="text text-success">'.$successR."</div>"   ;
-                            }
-                            if (isset($erreurR)) 
-                            {
-                              echo'<div class="text text-danger">'.$erreurR."</div>"   ;
-                             }
-                        ?></h5>
                   </div>
             </div>
             </form>
@@ -45,25 +33,30 @@ include('includes/header.php');
                   <thead>
                     <tr>
                       <th>STRUCTURE</th>
-                      <th>LIBELLE</th>
-                      <th>ACTION</th>
-                      <th>ID</th>
-                      <th>LIBELLE</th>
-                      <th>ACTION</th>
+                      <th>POSTE</th>
+                      <th>PRESIDENT</th>
+                      <th>NUMERO</th>
+                      <th>EMAIL</th>
                     </tr>
                   </thead>
                   <tbody>
                    <?php
-            foreach($resultats_role as $ligne) {
+            foreach($association as $ligne) {
           ?>
               <tr>
-              <td><?php echo $ligne['ID_ROLE'] ?></td>
+              <td><?php echo $ligne['NOM_ASSOCIATION'] ?></td>
               <td>
-                <?php echo $ligne['LIBELLE_ROLE'] ?>
+                <?php echo $ligne['LIBELLE_POSTE'] ?>
               </td>
-              <th><center>
-                <a href="?delete1=<?=$ligne['ID_ROLE']?>" ><i style="color: red;" class="fa fa-trash"></i></a>
-              </center></th>
+              <td>
+                <?php echo $ligne['NOM_MEMBRE'] ?>
+              </td>
+              <td>
+                <?php echo $ligne['CONTACT_MEMBRE'] ?>
+              </td>
+              <td>
+                <?php echo $ligne['EMAIL'] ?>
+              </td>
             </tr>
             <?php } ?>
                   </tbody>

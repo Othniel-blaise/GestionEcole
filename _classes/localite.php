@@ -39,6 +39,17 @@ class Localite
         return $req;
 
     }
+    
+    //recherche par localite
+
+    static function getbylocalite($CODE_LOCALITE) {
+
+        global $db;
+        $CODE_LOCALITE = str_secur($CODE_LOCALITE);
+
+        $req = $db->fetch('SELECT * FROM bureau_executif,poste,association,localite WHERE poste.CODE_POSTE=bureau_executif.CODE_POSTE AND poste.CODE_POSTE = 1 AND association.CODE_ASSOCIATION=bureau_executif.CODE_ASSOCIATION AND localite.CODE_LOCALITE = association.CODE_LOCALITE and localite.CODE_LOCALITE= 1 = ?', [$CODE_LOCALITE], false);
+        return $req;
+    }
 
     static function SUPPRIMER_LOCALITE($CODE_LOCALITE)
     {

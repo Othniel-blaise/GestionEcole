@@ -31,6 +31,21 @@ class Domaine
 
     }
 
+    
+    //recherche par domaine
+
+    static function getbydomaine($CODE_DOMAINE) {
+
+        global $db;
+        $CODE_DOMAINE = str_secur($CODE_DOMAINE);
+
+        $req = $db->fetch('SELECT * FROM bureau_executif,poste,association,domaine WHERE poste.CODE_POSTE=bureau_executif.CODE_POSTE 
+        AND poste.CODE_POSTE = 1 
+        AND association.CODE_ASSOCIATION=bureau_executif.CODE_ASSOCIATION 
+        AND domaine.CODE_DOMAINE = ?', [$CODE_DOMAINE], false);
+        return $req;
+    }
+
         static function LISTE_DOMAINE() {
 
         global $db;
