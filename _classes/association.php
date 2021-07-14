@@ -84,12 +84,50 @@ class Association
         global $db;
         $CODE_DOMAINE = str_secur($CODE_DOMAINE);
 
-        $req = $db->fetch('SELECT * FROM bureau_executif,poste,association,domaine WHERE poste.CODE_POSTE=bureau_executif.CODE_POSTE 
+        $req = $db->fetch('SELECT * FROM bureau_executif,poste,association,domaine 
+        WHERE poste.CODE_POSTE=bureau_executif.CODE_POSTE 
         AND poste.CODE_POSTE = 1 
         AND association.CODE_ASSOCIATION=bureau_executif.CODE_ASSOCIATION 
         AND domaine.CODE_DOMAINE = ?', [$CODE_DOMAINE], false);
         return $req;
     }
+
+        //recherche par domaine
+
+        static function getAssoiationByDomaine($CODE_DOMAINE) {
+
+            global $db;
+            $CODE_DOMAINE = str_secur($CODE_DOMAINE);
+    
+            return $db->fetch('SELECT 
+            association.nom_association as association, 
+            bureau_executif.nom_membre as membre, 
+            bureau_executif.contact_membre as contact, 
+            bureau_executif.email as mail, 
+            association.date_creation as date
+            FROM association
+            INNER JOIN intervenir ON  intervenir.CODE_ASSOCIATION = association.CODE_ASSOCIATION
+            INNER JOIN bureau_executif ON bureau_executif.CODE_ASSOCIATION = association.CODE_ASSOCIATION
+            WHERE intervenir.CODE_DOMAINE = ?
+            ', [$CODE_DOMAINE], true);
+        }
+
+        static function getAssoiationByDomaineWithout() {
+
+            global $db;
+    
+            return $db->fetch('SELECT 
+            association.nom_association as association, 
+            bureau_executif.nom_membre as membre, 
+            bureau_executif.contact_membre as contact, 
+            bureau_executif.email as mail, 
+            association.date_creation as date
+            FROM association
+            INNER JOIN intervenir ON  intervenir.CODE_ASSOCIATION = association.CODE_ASSOCIATION
+            INNER JOIN bureau_executif ON bureau_executif.CODE_ASSOCIATION = association.CODE_ASSOCIATION
+            ', [], true);
+
+        }
 
     //nombre d'association
     static function nombreAssociation() {
