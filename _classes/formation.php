@@ -26,7 +26,7 @@ class Formation
     }
 
 
-//Liste de tous les users
+//Liste 
     static function GetAllFormation() {
 
         global $db;
@@ -35,10 +35,11 @@ class Formation
 
     }
 
+
     static function GetAllFormationInfo() {
 
         global $db;
-        $req = $db->fetch('SELECT * FROM formation,association, type_formation WHERE association.code_association=formation.code_association', []);
+        $req = $db->fetch('SELECT * FROM suivre,association,formation,type_formation WHERE association.CODE_ASSOCIATION=suivre.CODE_ASSOCIATION and formation.CODE_FORMATION=suivre.CODE_FORMATION;', []);
         return $req;
 
     }
@@ -51,6 +52,8 @@ class Formation
 
 
     }
+
+    
 
    
     //Ajouter un membre

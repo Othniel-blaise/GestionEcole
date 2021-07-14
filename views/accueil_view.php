@@ -87,8 +87,8 @@
                 <div class="card-body">
                   <div class="row no-gutters align-items-center">
                     <div class="col mr-2">
-                      <div class="text-xs font-weight-bold text-success text-uppercase mb-1">ASSOCIATIONS ONG</div>
-                      <div class="h5 mb-0 font-weight-bold text-gray-800">0</div>
+                      <a href="liste-ong"><div class="text-xs font-weight-bold text-success text-uppercase mb-1">ASSOCIATIONS ONG</div></a>
+                      <div class="h5 mb-0 font-weight-bold text-gray-800"><?= $nombreONG[0]['nombre'] ?></div>
                     </div>
                     <div class="col-auto">
                       <i class="fas fa-heart fa-2x text-gray-300"></i>
@@ -104,8 +104,8 @@
                 <div class="card-body">
                   <div class="row no-gutters align-items-center">
                     <div class="col mr-2">
-                      <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">ASSOCIATIONS MIXTES</div>
-                      <div class="h5 mb-0 font-weight-bold text-gray-800">0</div> 
+                     <a href="liste-mixte"> <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">ASSOCIATIONS MIXTES</div></a>
+                      <div class="h5 mb-0 font-weight-bold text-gray-800"><?= $nombreMIXTE[0]['nombre'] ?></div> 
                     </div>
                     <div class="col-auto">
                       <i class="fas fa-male fa-2x text-gray-300"></i>
@@ -122,8 +122,8 @@
                 <div class="card-body">
                   <div class="row no-gutters align-items-center">
                     <div class="col mr-2">
-                      <div class="text-xs font-weight-bold text-info text-uppercase mb-1">ASSOCIATIONS FEMINIMES</div>
-                      <div class="h5 mb-0 font-weight-bold text-gray-800">0</div>
+                      <a href="liste-feminine"><div class="text-xs font-weight-bold text-info text-uppercase mb-1">ASSOCIATIONS FEMINIMES</div></a>
+                      <div class="h5 mb-0 font-weight-bold text-gray-800"><?= $nombreFEMININE[0]['nombre'] ?></div>
                     </div>
                     <div class="col-auto">
                       <i class="fas fa-female fa-2x text-gray-300"></i>
@@ -139,8 +139,8 @@
                 <div class="card-body">
                   <div class="row no-gutters align-items-center">
                     <div class="col mr-2">
-                      <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">ASSOCIATIONS FEMINIMES</div>
-                      <div class="h5 mb-0 font-weight-bold text-gray-800">0</div>
+                      <a href="liste-mutuelle"><div class="text-xs font-weight-bold text-warning text-uppercase mb-1">ASSOCIATIONS MUTUELLE</div></a>
+                      <div class="h5 mb-0 font-weight-bold text-gray-800"><?= $nombreMUTUELLE[0]['nombre'] ?></div>
                     </div>
                     <div class="col-auto">
                       <i class="fas fa-female fa-2x text-gray-300"></i>
@@ -156,12 +156,11 @@
                 <div class="card-body">
                   <div class="row no-gutters align-items-center">
                     <div class="col mr-2">
-                      <div class="text-xs font-weight-bold text-success text-uppercase mb-1">ASSOCIATIONS FEMINIMES</div>
-                      <div class="h5 mb-0 font-weight-bold text-gray-800">0</div>
+                     <a href="liste-social"> <div class="text-xs font-weight-bold text-success text-uppercase mb-1">DOMAINE : SOCIAL</div></a>
+                      <div class="h5 mb-0 font-weight-bold text-gray-800"><?= $nombreSOCIAL[0]['nombre'] ?></div>
                     </div>
                     <div class="col-auto">
-                      <i class="fas fa-female fa-2x text-gray-300"></i>
-                       <i class="fas fa-female fa-2x text-gray-300"></i>
+                      <i class="fas fa-question fa-2x text-gray-300"></i>
                     </div>
                   </div>
                 </div>

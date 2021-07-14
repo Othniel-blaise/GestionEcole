@@ -26,7 +26,7 @@
                   </select>
                   </div>
                   <div class="col-sm-4 mb-3 mb-sm-0">
-                    <label for="evenement">Type assistance</label>
+                    <label for="evenement">Evenement</label>
                     <select class="form-control" id="evenement" name="evenement" palceholder="">
                       <option value="">---choisir---</option>
                      <?php foreach ($listeEvenement as $key => $ligne): ?>

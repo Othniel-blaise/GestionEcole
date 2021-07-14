@@ -67,6 +67,103 @@ class Association
         return $req;
 
     }
+
+    static function LISTE_ASSOCIATION_ONG() {
+
+        global $db;
+
+        $req = $db->fetch('SELECT * FROM association, type_association WHERE type_association.CODE_TYPE_ASSOCIATION=association.CODE_TYPE_ASSOCIATION AND LIBELLE_TYPE_ASSOCIATION ="ONG"', [], true);
+        return $req;
+        
+
+    }
+
+    static function NOMBRE_ENREGISTREMENT_MUTUELLE() {
+        global $db;
+
+        $req = $db->fetch('SELECT COUNT(CODE_ASSOCIATION) AS nombre FROM association, type_association WHERE type_association.CODE_TYPE_ASSOCIATION=association.CODE_TYPE_ASSOCIATION AND LIBELLE_TYPE_ASSOCIATION ="MUTUELLE"', [], true);
+        return $req;
+
+
+    }
+
+
+    static function LISTE_ASSOCIATION_MUTUELLE() {
+
+        global $db;
+
+        $req = $db->fetch('SELECT * FROM association, type_association WHERE type_association.CODE_TYPE_ASSOCIATION=association.CODE_TYPE_ASSOCIATION AND LIBELLE_TYPE_ASSOCIATION ="MUTUELLE"', [], true);
+        return $req;
+        
+
+    }
+
+    static function NOMBRE_ENREGISTREMENT_ONG() {
+        global $db;
+
+        $req = $db->fetch('SELECT COUNT(CODE_ASSOCIATION) AS nombre FROM association, type_association WHERE type_association.CODE_TYPE_ASSOCIATION=association.CODE_TYPE_ASSOCIATION AND LIBELLE_TYPE_ASSOCIATION ="ONG"', [], true);
+        return $req;
+
+
+    }
+
+
+
+    static function LISTE_ASSOCIATION_MIXTE() {
+
+        global $db;
+
+        $req = $db->fetch('SELECT * FROM association, genre WHERE genre.code_genre=association.code_genre AND LIBELLE_GENRE ="MIXTE"', [], true);
+        return $req;
+        
+
+    }
+
+    static function NOMBRE_ENREGISTREMENT_MIXTE() {
+        global $db;
+
+        $req = $db->fetch('SELECT COUNT(CODE_ASSOCIATION) AS nombre FROM association, genre WHERE genre.code_genre=association.code_genre AND LIBELLE_GENRE ="MIXTE"', [], true);
+        return $req;
+
+
+    }
+    static function LISTE_ASSOCIATION_SOCIAL() {
+
+        global $db;
+
+        $req = $db->fetch('SELECT * FROM association, intervenir, domaine WHERE association.CODE_ASSOCIATION=intervenir.CODE_ASSOCIATION AND domaine.CODE_DOMAINE=intervenir.CODE_DOMAINE AND domaine.LIBELLE_DOMAINE="SOCIAL"', [], true);
+        return $req;
+        
+
+    }
+
+    static function NOMBRE_ENREGISTREMENT_SOCIAL() {
+        global $db;
+
+        $req = $db->fetch('SELECT COUNT(ASSOCIATION.CODE_ASSOCIATION) AS nombre FROM association, intervenir, domaine WHERE association.CODE_ASSOCIATION=intervenir.CODE_ASSOCIATION AND domaine.CODE_DOMAINE=intervenir.CODE_DOMAINE AND LIBELLE_DOMAINE ="SOCIAL"', [], true);
+        return $req;
+
+
+    }
+
+    static function LISTE_ASSOCIATION_FEMININE() {
+
+        global $db;
+
+        $req = $db->fetch('SELECT * FROM association, genre WHERE genre.code_genre=association.code_genre AND LIBELLE_GENRE ="FEMININ"', [], true);
+        return $req;
+        
+
+    }
+
+    static function NOMBRE_ENREGISTREMENT_FEMININE() {
+        global $db;
+
+        $req = $db->fetch('SELECT COUNT(CODE_ASSOCIATION) AS nombre FROM association, genre WHERE genre.code_genre=association.code_genre AND LIBELLE_GENRE ="FEMININ"', [], true);
+        return $req;
+
+
+    }
     //nombre d'enregistrement
     static function NOMBRE_ENREGISTREMENT() {
         global $db;
@@ -84,10 +181,7 @@ class Association
         global $db;
         $CODE_DOMAINE = str_secur($CODE_DOMAINE);
 
-        $req = $db->fetch('SELECT * FROM bureau_executif,poste,association,domaine WHERE poste.CODE_POSTE=bureau_executif.CODE_POSTE 
-        AND poste.CODE_POSTE = 1 
-        AND association.CODE_ASSOCIATION=bureau_executif.CODE_ASSOCIATION 
-        AND domaine.CODE_DOMAINE = ?', [$CODE_DOMAINE], false);
+        $req = $db->fetch('SELECT association.nom_association as association, bureau_executif.nom_membre as bureau_executif, bureau_executif.contact as bureau_executif', [$CODE_DOMAINE], false);
         return $req;
     }
 
@@ -100,6 +194,8 @@ class Association
 
 
     }
+
+    
     // VERIFICATION DACPH
 static function VERIFICATION_DACPH($dacph) {
 

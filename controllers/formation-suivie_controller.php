@@ -1,0 +1,7 @@
+<?php
+
+
+
+ $resultats  = Formation::GetAllFormationInfo();
+
+ ?>
