@@ -1,0 +1,83 @@
+<?php
+
+
+class Evenement
+{
+    public  $CODE_EVENEMENT;
+    public  $CODE_TYPE_EVENEMENT;
+    public  $NOM_EVENEMENT;
+    public  $DATE_EVENEMENT;
+    public  $LIBELLE_EVENEMENT;
+
+    function __construct($CODE_EVENEMENT) {
+
+        global $db;
+
+        $CODE_EVENEMENT = str_secur($CODE_EVENEMENT);
+
+        $req = $db->fetch('SELECT * FROM evenement WHERE CODE_EVENEMENT = ?', [$CODE_EVENEMENT], false);
+        $data = $req;
+
+        $this->CODE_EVENEMENT = $CODE_EVENEMENT;
+        $this->CODE_TYPE_EVENEMENT = $data['CODE_TYPE_EVENEMENT'];
+        $this->NOM_EVENEMENT= $data['NOM_EVENEMENT'];
+        $this->DATE_EVENEMENT= $data['DATE_EVENEMENT'];
+        $this->LIBELLE_EVENEMENT= $data['LIBELLE_EVENEMENT'];
+    }
+
+
+//
+    static function GetAllEvenement() {
+
+        global $db;
+        $req = $db->fetch('SELECT * FROM evenement', []);
+        return $req;
+
+    }
+
+    static function GetAllevenementInfo() {
+
+        global $db;
+        $req = $db->fetch('SELECT * FROM evenement,association, type_evenement WHERE association.code_association=evenement.code_association', []);
+        return $req;
+
+    }
+
+   
+    //Ajouter un membre
+    static function add_evenement($CODE_TYPE_EVENEMENT, $NOM_EVENEMENT, $DATE_EVENEMENT, $LIBELLE_EVENEMENT) {
+
+        global $db;
+
+        $req = $db->fetch('INSERT INTO evenement (CODE_TYPE_EVENEMENT, NOM_EVENEMENT, DATE_EVENEMENT, LIBELLE_EVENEMENT) VALUES (?,?,?,?)', [$CODE_TYPE_EVENEMENT, $NOM_EVENEMENT, $DATE_EVENEMENT, $LIBELLE_EVENEMENT], false);
+        return $req;
+
+    }
+    static function NOMBRE_ENREGISTREMENT() {
+        global $db;
+
+        $req = $db->fetch("SELECT COUNT(CODE_EVENEMENT) AS nombre FROM EVENEMENT", [], true);
+        return $req;
+
+
+    }
+
+
+    //Supprimer un utilisateur de la bd
+    static function deleteOneUtilisateur($id_user)
+    {
+        global $db;
+
+        $id = str_secur($id_user);
+
+        $req = $db->fetch('
+            DELETE 
+            FROM utilisateur  
+            WHERE id_user = ?
+            ',
+            [$id_user], false);
+        $data = $req;
+        return $data;
+    }
+
+}   

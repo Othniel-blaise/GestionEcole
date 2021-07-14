@@ -42,7 +42,7 @@
                   <div class="col-sm-4 mb-3 mb-sm-0">
                     <label for="id_fonction">Fonction</label>
                     <select class="form-control" id="id_fonction" name="id_fonction" palceholder="Fonction">
-                      <option value=""></option>
+                      <option value="">---Choisir---</option>
                      <?php foreach ($listeDesFonctions as $key => $fonction): ?>
                             <option value="<?=$fonction['ID_FONCTION']?>"><?=$fonction['LIBELLE_FONCTION']?></option>
                      <?php endforeach ?>
@@ -52,7 +52,7 @@
                   <div class="col-sm-4">
                     <label for="id_direction">Direction</label>
                     <select class="form-control" id="id_direction" name="id_direction" palceholder="">
-                      <option value=""></option>
+                      <option value="">---Choisir---</option>
                      <?php foreach ($listeDesDirections as $key => $direction): ?>
                             <option value="<?=$direction['ID_DIRECTION']?>"><?=$direction['LIBELLE_DIRECTION']?></option>
                      <?php endforeach ?> 
@@ -61,7 +61,7 @@
                   <div class="col-sm-4">
                     <label for="id_sexe">Sexe</label>
                     <select class="form-control" id="id_sexe" name="id_sexe" palceholder="Sexe">
-                      <option value=""></option>
+                      <option value="">---Choisir---</option>
                      <?php foreach ($listeDesgenre as $key => $genre): ?>
                             <option value="<?=$genre['CODE_GENRE']?>"><?=$genre['LIBELLE_GENRE']?></option>
                      <?php endforeach ?>
@@ -77,7 +77,7 @@
                   <div class="col-sm-4">
                     <label for="id_role">Rôle</label>
                     <select class="form-control" id="id_role" name="id_role" palceholder="role">
-                      <option value=""></option>
+                      <option value="">---Choisir---</option>
                      <?php foreach ($listeDesRoles as $key => $role): ?>
                             <option value="<?=$role['ID_ROLE']?>"><?=$role['LIBELLE_ROLE']?></option>
                      <?php endforeach ?> 

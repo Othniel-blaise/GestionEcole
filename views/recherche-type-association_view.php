@@ -16,7 +16,7 @@ include('includes/header.php');
                  <div class="form-group row">
                  <div class="col-sm-4">
                  <select class="form-control" id="id_fonction" name="id_fonction" palceholder="Fonction">
-                      <option value="">Choisissez le type d'association</option>
+                      <option value="">---Choisir---</option>
                      <?php foreach ($listeDesTypeAssociation as $key => $type): ?>
                             <option value="<?=$type['CODE_TYPE_ASSOCIATION']?>"><?=$type['LIBELLE_TYPE_ASSOCIATION']?></option>
                      <?php endforeach ?>
@@ -33,12 +33,11 @@ include('includes/header.php');
                 <table class="table table-bordered" id="" width="100%" cellspacing="0">
                   <thead>
                     <tr>
-                      <th>STRUCTURE</th>
-                      <th>LIBELLE</th>
-                      <th>ACTION</th>
-                      <th>ID</th>
-                      <th>LIBELLE</th>
-                      <th>ACTION</th>
+                    <th>STRUCTURE</th>
+                      <th>PRESIDENT</th>
+                      <th>NUMERO</th>
+                      <th>EMAIL</th>
+                      <th>DATE CREATION</th>
                     </tr>
                   </thead>
                   <tbody>

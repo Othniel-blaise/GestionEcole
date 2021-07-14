@@ -16,7 +16,7 @@ include('includes/header.php');
                  <div class="form-group row">
                  <div class="col-sm-4">
                     <select class="form-control" id="CODE_DOMAINE" name="CODE_DOMAINE" palceholder="">
-                      <option value="">Choisissez le Domaine</option>
+                      <option value="">---Choisir---</option>
                      <?php foreach ($listeDesDomaine as $key => $domaine): ?>
                             <option value="<?=$domaine['CODE_DOMAINE']?>"><?=$domaine['LIBELLE_DOMAINE']?></option>
                      <?php endforeach ?> 
@@ -32,30 +32,23 @@ include('includes/header.php');
                 <table class="table table-bordered" id="" width="100%" cellspacing="0">
                   <thead>
                     <tr>
-                      <th>STRUCTURE</th>
-                      <th>POSTE</th>
+                    <th>STRUCTURE</th>
                       <th>PRESIDENT</th>
                       <th>NUMERO</th>
                       <th>EMAIL</th>
+                      <th>DATE CREATION</th>
                     </tr>
                   </thead>
                   <tbody>
                    <?php
             foreach($association as $ligne) {
           ?>
-              <tr>
-              <td><?php echo $ligne['NOM_ASSOCIATION'] ?></td>
-              <td>
-                <?php echo $ligne['LIBELLE_POSTE'] ?>
-              </td>
-              <td>
-                <?php echo $ligne['NOM_MEMBRE'] ?>
-              </td>
-              <td>
-                <?php echo $ligne['CONTACT_MEMBRE'] ?>
-              </td>
-              <td>
-                <?php echo $ligne['EMAIL'] ?>
+            <tr>
+              <td><?= $ligne['NOM_ASSOCIATION'] ?></td>
+              <td><?= $ligne['LIBELLE_POSTE'] ?></td>
+              <td><?= $ligne['NOM_MEMBRE'] ?></td>
+              <td><?= $ligne['CONTACT_MEMBRE'] ?></td>
+              <td><?= $ligne['EMAIL'] ?>
               </td>
             </tr>
             <?php } ?>
