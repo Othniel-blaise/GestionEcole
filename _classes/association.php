@@ -59,6 +59,8 @@ class Association
 
     }
 
+    
+
         static function LISTE_ASSOCIATION() {
 
         global $db;
@@ -67,6 +69,15 @@ class Association
         return $req;
 
     }
+
+   //recherche avec CODE_ASSOCIATION
+   static function GET_BY_CODE_ASSOCIATION($CODE_ASSOCIATION){
+
+    global $db;
+    $req = $db->fetch('SELECT * FROM `ASSOCIATION` WHERE CODE_ASSOCIATION = ?', [$CODE_ASSOCIATION], false);
+    return $req;
+
+}
 
     static function LISTE_ASSOCIATION_ONG() {
 
@@ -107,6 +118,8 @@ class Association
 
     }
 
+    
+
 
 
     static function LISTE_ASSOCIATION_MIXTE() {
@@ -114,6 +127,17 @@ class Association
         global $db;
 
         $req = $db->fetch('SELECT * FROM association, genre WHERE genre.code_genre=association.code_genre AND LIBELLE_GENRE ="MIXTE"', [], true);
+        return $req;
+        
+
+    }
+
+//LISTE PAR DOMAINE
+    static function LISTE_ASSOCIATION_DOMAINE() {
+
+        global $db;
+
+        $req = $db->fetch('SELECT association.NOM_ASSOCIATION AS nom, association.num_dacph AS dacph, association.nb_adherent AS adherent, association.activite_phare AS activite, domaine.LIBELLE_DOMAINE as lib_domaine FROM association , intervenir, domaine WHERE intervenir.CODE_DOMAINE=domaine.CODE_DOMAINE AND association.CODE_ASSOCIATION=intervenir.CODE_ASSOCIATION', [], true);
         return $req;
         
 
@@ -181,9 +205,184 @@ class Association
         global $db;
         $CODE_DOMAINE = str_secur($CODE_DOMAINE);
 
-        $req = $db->fetch('SELECT association.nom_association as association, bureau_executif.nom_membre as bureau_executif, bureau_executif.contact as bureau_executif', [$CODE_DOMAINE], false);
+        $req = $db->fetch('SELECT * FROM bureau_executif,poste,association,domaine 
+        WHERE poste.CODE_POSTE=bureau_executif.CODE_POSTE 
+        AND poste.CODE_POSTE = 1 
+        AND association.CODE_ASSOCIATION=bureau_executif.CODE_ASSOCIATION 
+        AND domaine.CODE_DOMAINE = ?', [$CODE_DOMAINE], false);
         return $req;
     }
+
+        //recherche par domaine
+
+        static function getAssoiationByDomaine($CODE_DOMAINE) {
+
+            global $db;
+            $CODE_DOMAINE = str_secur($CODE_DOMAINE);
+    
+            return $db->fetch('SELECT 
+            association.nom_association as association, 
+            bureau_executif.nom_membre as membre,
+            bureau_executif.prenom_membre as prenom,
+            bureau_executif.contact_membre as contact, 
+            bureau_executif.email as mail, 
+            association.date_creation as date
+            FROM association
+            INNER JOIN intervenir ON  intervenir.CODE_ASSOCIATION = association.CODE_ASSOCIATION
+            INNER JOIN bureau_executif ON bureau_executif.CODE_ASSOCIATION = association.CODE_ASSOCIATION
+            INNER JOIN poste ON bureau_executif.code_poste = poste.code_poste
+            WHERE intervenir.CODE_DOMAINE = ? AND poste.code_poste = 1
+            ', [$CODE_DOMAINE], true);
+        }
+
+        static function getAssoiationByDomaineWithout() {
+
+            global $db;
+    
+            return $db->fetch('SELECT 
+            association.nom_association as association, 
+            bureau_executif.nom_membre as membre, 
+            bureau_executif.prenom_membre as prenom,
+            bureau_executif.contact_membre as contact, 
+            bureau_executif.email as mail, 
+            association.date_creation as date
+            FROM association
+            INNER JOIN intervenir ON  intervenir.CODE_ASSOCIATION = association.CODE_ASSOCIATION
+            INNER JOIN bureau_executif ON bureau_executif.CODE_ASSOCIATION = association.CODE_ASSOCIATION
+            INNER JOIN poste ON bureau_executif.code_poste = poste.code_poste
+            WHERE poste.code_poste = 1
+            ', [], true);
+
+        }
+
+        //recherche par localité
+
+        static function getAssoiationByLocalite($CODE_LOCALITE) {
+
+            global $db;
+            $CODE_LOCALITE = str_secur($CODE_LOCALITE);
+    
+            return $db->fetch('SELECT 
+            association.nom_association as association, 
+            bureau_executif.nom_membre as membre, 
+            bureau_executif.prenom_membre as prenom,
+            bureau_executif.contact_membre as contact, 
+            bureau_executif.email as mail, 
+            association.date_creation as date
+            FROM association
+            INNER JOIN localite ON localite.CODE_LOCALITE = association.CODE_LOCALITE
+            INNER JOIN bureau_executif ON bureau_executif.CODE_ASSOCIATION = association.CODE_ASSOCIATION
+            INNER JOIN poste ON bureau_executif.code_poste = poste.code_poste
+            WHERE association.CODE_LOCALITE = ? AND poste.code_poste = 1
+            ', [$CODE_LOCALITE], true);
+        }
+
+        static function getAssoiationByLocaliteWithout() {
+
+            global $db;
+    
+            return $db->fetch('SELECT 
+            association.nom_association as association, 
+            bureau_executif.nom_membre as membre, 
+            bureau_executif.contact_membre as contact, 
+            bureau_executif.prenom_membre as prenom,
+            bureau_executif.email as mail, 
+            association.date_creation as date
+            FROM association
+            INNER JOIN localite ON  localite.CODE_LOCALITE = association.CODE_LOCALITE
+            INNER JOIN bureau_executif ON bureau_executif.CODE_ASSOCIATION = association.CODE_ASSOCIATION
+            INNER JOIN poste ON bureau_executif.code_poste = poste.code_poste
+            WHERE poste.code_poste = 1
+            ', [], true);
+
+        }
+
+                //recherche par Type association
+
+        static function getAssoiationByTypeAssociation($CODE_TYPE_ASSOCIATION) {
+
+            global $db;
+            $CODE_TYPE_ASSOCIATION = str_secur($CODE_TYPE_ASSOCIATION);
+    
+            return $db->fetch('SELECT 
+            association.nom_association as association, 
+            bureau_executif.nom_membre as membre, 
+            bureau_executif.prenom_membre as prenom,
+            bureau_executif.contact_membre as contact, 
+            bureau_executif.email as mail, 
+            association.date_creation as date
+            FROM association
+            INNER JOIN type_association ON type_association.CODE_TYPE_ASSOCIATION = association.CODE_TYPE_ASSOCIATION
+            INNER JOIN bureau_executif ON bureau_executif.CODE_ASSOCIATION = association.CODE_ASSOCIATION
+            INNER JOIN poste ON bureau_executif.code_poste = poste.code_poste
+            WHERE association.CODE_TYPE_ASSOCIATION = ? AND poste.code_poste = 1
+            ', [$CODE_TYPE_ASSOCIATION], true);
+        }
+
+        static function getAssoiationByTypeAssociationWithout() {
+
+            global $db;
+    
+            return $db->fetch('SELECT 
+            association.nom_association as association, 
+            bureau_executif.nom_membre as membre, 
+            bureau_executif.contact_membre as contact, 
+            bureau_executif.prenom_membre as prenom,
+            bureau_executif.email as mail, 
+            association.date_creation as date
+            FROM association
+            INNER JOIN type_association ON type_association.CODE_TYPE_ASSOCIATION = association.CODE_TYPE_ASSOCIATION
+            INNER JOIN bureau_executif ON bureau_executif.CODE_ASSOCIATION = association.CODE_ASSOCIATION
+            INNER JOIN poste ON bureau_executif.code_poste = poste.code_poste
+            WHERE poste.code_poste = 1
+            ', [], true);
+
+        }
+
+        //recherche multiple
+
+        static function getAssoiationByMultiple($CODE_LOCALITE,$CODE_DOMAINE) {
+
+            global $db;
+            $CODE_LOCALITE = str_secur($CODE_LOCALITE);
+            $CODE_DOMAINE = str_secur($CODE_DOMAINE);
+    
+            return $db->fetch('SELECT 
+            association.nom_association as association, 
+            bureau_executif.nom_membre as membre, 
+            bureau_executif.prenom_membre as prenom,
+            bureau_executif.contact_membre as contact, 
+            bureau_executif.email as mail, 
+            association.date_creation as date
+            FROM association
+            INNER JOIN localite ON localite.CODE_LOCALITE = association.CODE_LOCALITE
+            INNER JOIN bureau_executif ON bureau_executif.CODE_ASSOCIATION = association.CODE_ASSOCIATION
+            INNER JOIN poste ON bureau_executif.code_poste = poste.code_poste
+            INNER JOIN intervenir ON  intervenir.CODE_ASSOCIATION = association.CODE_ASSOCIATION
+            WHERE association.CODE_LOCALITE = ? AND intervenir.CODE_DOMAINE = ? AND poste.code_poste = 1
+            ', [$CODE_LOCALITE,$CODE_DOMAINE], true);
+        }
+
+        static function getAssoiationByMultipleWithout() {
+
+            global $db;
+    
+            return $db->fetch('SELECT 
+            association.nom_association as association, 
+            bureau_executif.nom_membre as membre, 
+            bureau_executif.contact_membre as contact, 
+            bureau_executif.prenom_membre as prenom,
+            bureau_executif.email as mail, 
+            association.date_creation as date
+            FROM association
+            INNER JOIN localite ON localite.CODE_LOCALITE = association.CODE_LOCALITE
+            INNER JOIN bureau_executif ON bureau_executif.CODE_ASSOCIATION = association.CODE_ASSOCIATION
+            INNER JOIN poste ON bureau_executif.code_poste = poste.code_poste
+            INNER JOIN intervenir ON  intervenir.CODE_ASSOCIATION = association.CODE_ASSOCIATION
+            WHERE poste.code_poste = 1
+            ', [], true);
+
+        } 
 
     //nombre d'association
     static function nombreAssociation() {
