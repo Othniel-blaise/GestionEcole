@@ -1,5 +1,7 @@
 <?php 
-
+if ( $_SESSION['LIBELLE_ROLE'] == "" ) {
+    redirect('autorisation');
+    }
 if (isset($_GET['delete'])) {
 
  Role::SUPPRIMER_ROLE($_GET['delete']);

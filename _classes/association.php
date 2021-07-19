@@ -89,6 +89,42 @@ class Association
 
     }
 
+    static function LISTE_ASSOCIATION_DECLAREE() {
+
+        global $db;
+
+        $req = $db->fetch('SELECT * FROM association, statut WHERE statut.CODE_STATUT=association.CODE_STATUT AND LIBELLE_STATUT ="DECLAREE"', [], true);
+        return $req;
+        
+
+    }
+    static function NOMBRE_ENREGISTREMENT_DECLARE() {
+        global $db;
+
+        $req = $db->fetch('SELECT COUNT(CODE_ASSOCIATION) AS nombre FROM association, statut WHERE statut.CODE_STATUT=association.CODE_STATUT AND LIBELLE_STATUT ="DECLAREE"', [], true);
+        return $req;
+
+
+    }
+
+    static function LISTE_ASSOCIATION_NON_DECLAREE() {
+
+        global $db;
+
+        $req = $db->fetch('SELECT * FROM association, statut WHERE statut.CODE_STATUT=association.CODE_STATUT AND LIBELLE_STATUT ="NON DECLAREE"', [], true);
+        return $req;
+        
+
+    }
+    static function NOMBRE_ENREGISTREMENT_NON_DECLARE() {
+        global $db;
+
+        $req = $db->fetch('SELECT COUNT(CODE_ASSOCIATION) AS nombre FROM association, statut WHERE statut.CODE_STATUT=association.CODE_STATUT AND LIBELLE_STATUT ="NON DECLAREE"', [], true);
+        return $req;
+
+
+    }
+
     static function NOMBRE_ENREGISTREMENT_MUTUELLE() {
         global $db;
 

@@ -27,6 +27,7 @@ include('includes/header.php');
                       <th>Financement</th>
                       <th>Activité</th>
                       <th>Raison Sociale</th>
+                      <th>F.I.A</th>
                     </tr>
                   </thead>
                   <tfoot>
@@ -40,6 +41,7 @@ include('includes/header.php');
                       <th>Financement</th>
                       <th>Activité</th>
                       <th>Raison Sociale</th>
+                      <th>F.I.A</th>
                     </tr>
                   </tfoot>
                   <tbody>
@@ -56,6 +58,9 @@ include('includes/header.php');
               <td><?= $ligne['FINANCEMENT'] ?></td>
               <td><?= $ligne['ACTIVITE_PHARE'] ?></td>
               <td><?= $ligne['RAISON_SOCIALE'] ?></td>
+              <th>
+                <a href="pdf?CODE_ASSOCIATION=<?=$ligne['CODE_ASSOCIATION']?>" target=“_blank” ><i style="color: blue;" class="fa fa-print"></i></a>
+             </th>
             </tr>
             <?php } ?>
                   </tbody>

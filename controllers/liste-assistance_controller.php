@@ -1,12 +1,8 @@
 <?php
-
-
-
-if (isset($_GET['delete'])) {
-
- Utilisateur::deleteOneUtilisateur($_GET['delete']);
- redirect("liste-assistance");
-}
+if ( $_SESSION['LIBELLE_ROLE'] == "" ) {
+    redirect('autorisation');
+    }
  $resultats  = Assistance::GetAllAssistanceInfo();
+ $somme = Assistance:: SOMME_ASSISTANCE();
 
  ?>

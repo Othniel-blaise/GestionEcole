@@ -11,7 +11,7 @@
           <div class="col-lg-10">
             <div class="p-5">
               <div class="text-center">
-                <h1 class="h4 text-gray-900 mb-4">ASSISTANCE</h1>
+                <h1 class="h4 text-gray-900 mb-4">EVENEMENT</h1>
               </div>
               <form class="user" method="post">
                 <div class="form-group row">

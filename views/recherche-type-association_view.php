@@ -8,14 +8,14 @@ include('includes/header.php');
           <!-- DataTales Example -->
           <div class="card shadow mb-4">
             <div class="card-header py-3">
-              <h6 class="m-0 font-weight-bold text-primary">RECHERCHE PAR LOCALITE</h6>
+              <h6 class="m-0 font-weight-bold text-primary">RECHERCHE PAR TYPE D'ASSOCIATION</h6>
             </div>
             <div class="card-body">
               <div class="table-responsive">
               <form method="post">
                  <div class="form-group row">
                  <div class="col-sm-4">
-                 <select class="form-control" id="id_fonction" name="id_fonction" palceholder="Fonction">
+                 <select class="form-control" id="CODE_TYPE_ASSOCIATION" name="CODE_TYPE_ASSOCIATION" palceholder="Fonction">
                       <option value="">---Choisir---</option>
                      <?php foreach ($listeDesTypeAssociation as $key => $type): ?>
                             <option value="<?=$type['CODE_TYPE_ASSOCIATION']?>"><?=$type['LIBELLE_TYPE_ASSOCIATION']?></option>
@@ -24,13 +24,13 @@ include('includes/header.php');
                   </select>
                   </div>
                   <div class="col-sm-3 mb-2 mb-sm-0">
-                  <input type="submit"  class="btn btn-primary btn-user btn-block" name="AjoutRole" value="RECHERCHER">
+                  <input type="submit"  class="btn btn-primary btn-user btn-block" name="recherche" value="RECHERCHER">
                   </div>
                    <div class="col-sm-5 mb-3 mb-sm-0">
                   </div>
             </div>
             </form>
-                <table class="table table-bordered" id="" width="100%" cellspacing="0">
+            <table class="table table-bordered" id="" width="100%" cellspacing="0">
                   <thead>
                     <tr>
                     <th>STRUCTURE</th>
@@ -41,20 +41,23 @@ include('includes/header.php');
                     </tr>
                   </thead>
                   <tbody>
-                   <?php
-            foreach($resultats_role as $ligne) {
-          ?>
-              <tr>
-              <td><?php echo $ligne['ID_ROLE'] ?></td>
-              <td>
-                <?php echo $ligne['LIBELLE_ROLE'] ?>
-              </td>
-              <th><center>
-                <a href="?delete1=<?=$ligne['ID_ROLE']?>" ><i style="color: red;" class="fa fa-trash"></i></a>
-              </center></th>
-            </tr>
-            <?php } ?>
-                  </tbody>
+                        <?php if ($size) : ?>
+                          <?php foreach($association as $ligne) { ?>
+                          <tr>
+                              <td><?= $ligne['association'] ?></td>
+                              <td><?= $ligne['membre']." ".$ligne['prenom'] ?></td>
+                              <td><?= $ligne['contact'] ?></td>
+                              <td><?= $ligne['mail'] ?></td>
+                              <td><?= $ligne['date'] ?>
+                              </td>
+                          </tr>
+                          <?php } ?>
+                        <?php endif; ?>
+
+                        <?php if (!$size) : ?>
+                          <span style="color: red">*Aucun enregistrement trouvé</span>
+                        <?php endif; ?>
+                    </tbody>
                 </table>
                 <hr>
 

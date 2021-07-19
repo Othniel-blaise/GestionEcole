@@ -1,11 +1,13 @@
 <?php 
+if ($_SESSION['LIBELLE_ROLE'] != "Admin" AND $_SESSION['LIBELLE_ROLE'] != "Utilisateur") {
+    redirect('login');
+  }
 if (isset($_POST['AjoutAssociation'])) {
 
     $nombre = Association::NOMBRE_ENREGISTREMENT();
     $NUM_DACPH = htmlspecialchars($_POST['numero_dacph']);
     $NOM_ASSOCIATION = htmlspecialchars($_POST['nom_structure']);
-    $CODE_ASSOCIATION = "MPB-".$NUM_DACPH."-".$nombre[0]['nombre'];
-    $CODE_STATUT='2';
+    $CODE_ASSOCIATION = "MPB-".$NUM_DACPH."-".++$nombre[0]['nombre'];
     $DATE_CREATION = htmlspecialchars($_POST['date_creation']);
     $NUM_RECEPISE = htmlspecialchars($_POST['num_recepise']);
     $SIGLE_ASSOCIATION = htmlspecialchars($_POST['sigle']);
@@ -25,9 +27,9 @@ if (isset($_POST['AjoutAssociation'])) {
     $PRENOM_MEMBREP=  htmlspecialchars($_POST['prenomp']);
     $CONTACT_MEMBREP =  htmlspecialchars($_POST['nump']);
     $EMAILP =  htmlspecialchars($_POST['emailp']);
-    $AVATARP =  "assets/fichier/avatar/".$_FILES['photop']['name'];
+    $AVATARP =  "assets/fichier/president/".$_FILES['photop']['name'];
     $CODE_DOMAINE = $_POST['code_domaine'];
-    $uploadDir = 'assets/fichier/';
+    $uploadDir = 'assets/fichier/document/';
     $uploadFile = $uploadDir . $_FILES['bureau']['name'];
     $uploadFileFondateur = $uploadDir . $_FILES['fondateur']['name'];
     $uploadFilecommissaire = $uploadDir . $_FILES['commissaire']['name'];
@@ -35,6 +37,11 @@ if (isset($_POST['AjoutAssociation'])) {
     $uploadFilereglement = $uploadDir . $_FILES['reglement']['name'];
     $uploadFilerecepise = $uploadDir . $_FILES['recepise']['name'];
     $uploadFileelection = $uploadDir . $_FILES['election']['name'];
+    if (($_FILES['bureau']['name'] !=  "") AND ($_FILES['fondateur']['name'] != "") AND ($_FILES['verbal']['name'] != "") AND ($_FILES['reglement']['name'] != "") AND ($_FILES['recepise']['name'] != "") AND ($_FILES['election']['name'] != "")) {
+        $CODE_STATUT='1';
+    }else{
+        $CODE_STATUT='2';
+    }
     
     if (!empty($_POST['nom_structure']) AND !empty($_POST['date_creation']) AND !empty($_POST['numero_dacph']) AND !empty($_POST['num_recepise']) AND !empty($_POST['sigle']) AND !empty($_POST['localite']) AND !empty($_POST['nb_adherent']) AND!empty($_POST['type_association']) AND !empty($_POST['genre']) AND !empty($_POST['objectifs']) AND !empty($_POST['financement']) AND !empty($_POST['activite'])AND !empty($_POST['raison'])AND !empty($_POST['nomp']) AND !empty($_POST['prenomp']) AND !empty($_POST['nump'])AND !empty($_POST['nom_se']) AND !empty($_POST['prenom_se']) AND!empty($_POST['num_se'])) 
 {
@@ -108,7 +115,7 @@ if (isset($_POST['AjoutAssociation'])) {
     }
  
 }else{
- $erreur = "Tous les champs doivent être remplis !!!";
+ $erreur = "Tous les champs obligatoires doivent être remplis !!!";
 
 }
 

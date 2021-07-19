@@ -2,8 +2,8 @@
 
 <?php
 
-  if ($_SESSION['LIBELLE_ROLE'] != "ADMINISTRATEUR") {
-  redirect('login');
+  if ($_SESSION['LIBELLE_ROLE'] != "Admin") {
+  redirect('autorisation');
 }
 
 if (isset($_GET['delete1'])) {

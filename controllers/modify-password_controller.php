@@ -1,4 +1,7 @@
 <?php
+  if ($_SESSION['LIBELLE_ROLE'] == "") {
+    redirect('autorisation');
+  }
   if ($_GET['id_user']) {
        $id_user = htmlspecialchars($_GET['id_user']);
        $Utilisateur = new Utilisateur($id_user);

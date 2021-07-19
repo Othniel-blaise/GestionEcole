@@ -16,23 +16,23 @@ include('includes/header.php');
                  <div class="form-group row">
                  <div class="col-sm-3">
                     <select class="form-control" id="CODE_DOMAINE" name="CODE_DOMAINE" palceholder="">
-                      <option value="">---Choisir le domaine---</option>
+                      <option value="">---Choisir le Domaine---</option>
                      <?php foreach ($listeDesDomaine as $key => $domaine): ?>
                             <option value="<?=$domaine['CODE_DOMAINE']?>"><?=$domaine['LIBELLE_DOMAINE']?></option>
                      <?php endforeach ?> 
                    </select>
                   </div>
                   <div class="col-sm-3">
-                 <select class="form-control" id="id_fonction" name="id_fonction" palceholder="Fonction">
-                      <option value="">---Choisir la mocalité---</option>
+                 <select class="form-control" id="CODE_LOCALITE" name="CODE_LOCALITE" palceholder="Fonction">
+                      <option value="">---Choisir la Localité---</option>
                      <?php foreach ($listeDesLocalites as $key => $Localite): ?>
-                            <option value="<?=$Localite['ID_LOCALITE']?>"><?=$Localite['LIBELLE_LOCALITE']?></option>
+                            <option value="<?=$Localite['CODE_LOCALITE']?>"><?=$Localite['LIBELLE_LOCALITE']?></option>
                      <?php endforeach ?>
                 
                   </select>
                   </div>
                   <div class="col-sm-3 mb-2 mb-sm-0">
-                  <input type="submit"  class="btn btn-primary btn-user btn-block" name="AjoutRole" value="RECHERCHER">
+                  <input type="submit"  class="btn btn-primary btn-user btn-block" name="recherche" value="RECHERCHER">
                   </div>
                    <div class="col-sm-5 mb-3 mb-sm-0">
                   <h5  class="btn btn btn-user btn-block">
@@ -52,7 +52,7 @@ include('includes/header.php');
             </form>
             <hr>
 
-                <table class="table table-bordered" id="" width="100%" cellspacing="0">
+            <table class="table table-bordered" id="" width="100%" cellspacing="0">
                   <thead>
                     <tr>
                     <th>STRUCTURE</th>
@@ -63,20 +63,23 @@ include('includes/header.php');
                     </tr>
                   </thead>
                   <tbody>
-                   <?php
-            foreach($resultats_role as $ligne) {
-          ?>
-              <tr>
-              <td><?php echo $ligne['ID_ROLE'] ?></td>
-              <td>
-                <?php echo $ligne['LIBELLE_ROLE'] ?>
-              </td>
-              <th><center>
-                <a href="?delete1=<?=$ligne['ID_ROLE']?>" ><i style="color: red;" class="fa fa-trash"></i></a>
-              </center></th>
-            </tr>
-            <?php } ?>
-                  </tbody>
+                        <?php if ($size) : ?>
+                          <?php foreach($association as $ligne) { ?>
+                          <tr>
+                              <td><?= $ligne['association'] ?></td>
+                              <td><?= $ligne['membre']." ".$ligne['prenom'] ?></td>
+                              <td><?= $ligne['contact'] ?></td>
+                              <td><?= $ligne['mail'] ?></td>
+                              <td><?= $ligne['date'] ?>
+                              </td>
+                          </tr>
+                          <?php } ?>
+                        <?php endif; ?>
+
+                        <?php if (!$size) : ?>
+                          <span style="color: red">*Aucun enregistrement trouvé</span>
+                        <?php endif; ?>
+                    </tbody>
                 </table>
 
               </div>

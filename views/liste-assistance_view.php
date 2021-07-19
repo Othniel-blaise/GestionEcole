@@ -23,7 +23,6 @@ include('includes/header.php');
                       <th>Valeur</th>
                       <th>Date</th>
                       <th>Libelle</th>
-                      <th></th>
                     </tr>
                   </thead>
                   <tfoot>
@@ -33,7 +32,6 @@ include('includes/header.php');
                       <th>Valeur</th>
                       <th>Date</th>
                       <th>Libelle</th>
-                      <th></th>
                     </tr>
                   </tfoot>
                   <tbody>
@@ -44,18 +42,13 @@ include('includes/header.php');
               <td><?= $ligne['NOM_ASSOCIATION'] ?></td>
               <td><?= $ligne['LIBELLE_TYPE_ASSISTANCE'] ?></td>
               <td><?= $ligne['VALEUR_ASSISTANCE']." "."CFA" ?></td>
-              <td><?= $ligne['DATE_ASSISTANCE'] ?></td>
+              <td><?= date('d-m-Y',strtotime($ligne['DATE_ASSISTANCE'] ))?></td>
               <td><?= $ligne['LIBELLE_ASSISTANCE'] ?></td> 
-             
-              <th>
-                <a href="modification-utilisateur-admin?id_user=<?=$ligne['ID_USER']?>" ><i style="color: green;" class="fa fa-edit"></i></a>
-                <a href="?delete=<?=$ligne['ID_USER']?>" ><i style="color: red;" class="fa fa-trash"></i></a>
-                <a href="pdf" ><i style="color: blue;" class="fa fa-print"></i></a>
-             </th>
             </tr>
             <?php } ?>
                   </tbody>
                 </table>
+               <h4 style="color: #093A58"> TOTAL : <?= $somme[0]['valeur'] ?> CFA</h4>
               </div>
             </div>
           </div>

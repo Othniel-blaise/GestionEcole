@@ -18,7 +18,7 @@ include('includes/header.php');
                  <select class="form-control" id="CODE_LOCALITE" name="CODE_LOCALITE" palceholder="">
                       <option value="">---Choisir---</option>
                      <?php foreach ($listeDesLocalites as $key => $Localite): ?>
-                            <option value="<?=$Localite['ID_LOCALITE']?>"><?=$Localite['LIBELLE_LOCALITE']?></option>
+                            <option value="<?=$Localite['CODE_LOCALITE']?>"><?=$Localite['LIBELLE_LOCALITE']?></option>
                      <?php endforeach ?>
                 
                   </select>
@@ -30,6 +30,8 @@ include('includes/header.php');
                   </div>
             </div>
             </form>
+            <div class="card-body">
+              <div class="table-responsive">
                 <table class="table table-bordered" id="" width="100%" cellspacing="0">
                   <thead>
                     <tr>
@@ -41,21 +43,25 @@ include('includes/header.php');
                     </tr>
                   </thead>
                   <tbody>
-                   <?php
-            foreach($localite as $ligne) {
-          ?>
-              <tr>
-              <td><?php echo $ligne['NOM_ASSOCIATION'] ?></td>
-              <td>
-                <?php echo $ligne['NOM_MEMBRE'] ?>
-              </td>
-              <th><center>
-                <a href="?delete1=<?=$ligne['ID_ROLE']?>" ><i style="color: red;" class="fa fa-trash"></i></a>
-              </center></th>
-            </tr>
-            <?php } ?>
-                  </tbody>
+                        <?php if ($size) : ?>
+                          <?php foreach($association as $ligne) { ?>
+                          <tr>
+                              <td><?= $ligne['association'] ?></td>
+                              <td><?= $ligne['membre']." ".$ligne['prenom'] ?></td>
+                              <td><?= $ligne['contact'] ?></td>
+                              <td><?= $ligne['mail'] ?></td>
+                              <td><?= date('d-m-Y',strtotime($ligne['date'] ))?></td>
+                          </tr>
+                          <?php } ?>
+                        <?php endif; ?>
+
+                        <?php if (!$size) : ?>
+                          <span style="color: red">*Aucun enregistrement trouvé</span>
+                        <?php endif; ?>
+                    </tbody>
                 </table>
+            </div>
+          </div>
                 <hr>
 
               </div>

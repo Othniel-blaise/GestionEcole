@@ -1,5 +1,7 @@
    <?php
-
+  if ($_SESSION['LIBELLE_ROLE'] != "Admin") {
+   redirect('autorisation');
+ }
 if ($_GET['id_user']) {
 
    $id_user = htmlspecialchars($_GET['id_user']);

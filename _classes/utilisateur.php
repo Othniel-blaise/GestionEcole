@@ -26,7 +26,7 @@ class Utilisateur
         $req = $db->fetch('SELECT * FROM utilisateur WHERE ID_USER = ?', [$id_user], false);
         $data = $req;
 
-        $this->ID_USER = $ID_USER;
+        $this->ID_USER = $data['ID_USER'];
         $this->ID_ROLE = $data['ID_ROLE'];
         $this->CODE_GENRE = $data['CODE_GENRE'];
         $this->ID_DIRECTION= $data['ID_DIRECTION'];

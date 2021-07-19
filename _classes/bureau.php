@@ -41,6 +41,16 @@ class bureau
 
     }
 
+    static function GetAllMembreBureauAll() {
+
+        global $db;
+        $req = $db->fetch('SELECT * FROM bureau_executif,association,poste where 
+        association.CODE_ASSOCIATION=bureau_executif.CODE_ASSOCIATION 
+        AND poste.CODE_POSTE=bureau_executif.CODE_POSTE', []);
+        return $req;
+
+    }
+
    
     //Ajouter un membre
     static function add_membre_bureau($CODE_POSTE, $CODE_ASSOCIATION, $NOM_MEMBRE, $PRENOM_MEMBRE, $CONTACT_MEMBRE, $EMAIL, $AVATAR) {
@@ -51,56 +61,13 @@ class bureau
         return $req;
 
     }
-
-//Liste de tous les users
-    static function getAllUtilisateurWithRole() {
+    static function add_membre_bureau_autre($CODE_POSTE, $CODE_ASSOCIATION, $NOM_MEMBRE, $PRENOM_MEMBRE, $CONTACT_MEMBRE, $EMAIL) {
 
         global $db;
 
-        $req = $db->fetch('SELECT * FROM utilisateur, role, fonction, direction WHERE utilisateur.id_role=role.id_role AND utilisateur.ID_DIRECTION=direction.ID_DIRECTION AND utilisateur.ID_FONCTION=fonction.ID_FONCTION', [], true);
-
+        $req = $db->fetch('INSERT INTO bureau_executif (CODE_POSTE, CODE_ASSOCIATION, NOM_MEMBRE, PRENOM_MEMBRE, CONTACT_MEMBRE, EMAIL) VALUES (?,?,?,?,?,?)', [$CODE_POSTE, $CODE_ASSOCIATION, $NOM_MEMBRE, $PRENOM_MEMBRE, $CONTACT_MEMBRE, $EMAIL], false);
         return $req;
 
-    }
-//Liste de tous les users
-    static function getUtilisateurAccount($userAccount) {
-
-        global $db;
-        $userAccount = str_secur($userAccount);
-
-        $req = $db->fetch('SELECT * FROM utilisateur WHERE login_user = ?', [$userAccount], false);
-        return $req;
-    }
-
-// LA LISTE DES UTILISATEUR
-        static function getUtilisateurById($id_user) {
-
-        global $db;
-        $id_user = str_secur($id_user);
-
-        $req = $db->fetch('SELECT * FROM utilisateur WHERE ID_USER = ?', [$id_user], false);
-        return $req;
-    }
-
-//LISTE DES UTILISATEUR A TRAVERS LEUR ROLE, DIRECTION, FONCTION
-
-    static function getUtilisateurRole($userAccount) {
-
-        global $db;
-        $userAccount = str_secur($userAccount);
-
-        $req = $db->fetch('SELECT * FROM utilisateur,role,direction,fonction WHERE login_user = ? AND utilisateur.ID_ROLE=role.id_role AND utilisateur.ID_DIRECTION=direction.ID_DIRECTION AND utilisateur.ID_FONCTION=fonction.ID_FONCTION',
-         [$userAccount], false);
-        return $req;
-    }
-// RECHERCHE D'UN UTILISATEUR PAR SON MATRICULE
-    static function getUtilisateurByMatricule($matricule) {
-
-        global $db;
-        $matricule = str_secur($matricule);
-
-        $req = $db->fetch('SELECT * FROM utilisateur WHERE MATRICULE_USER = ?', [$matricule], false);
-        return $req;
     }
 
 

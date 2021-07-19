@@ -1,4 +1,7 @@
 <?php 
+if ( $_SESSION['LIBELLE_ROLE'] == "" ) {
+   redirect('autorisation');
+   }
 if (isset($_GET['deleteD'])) {
 
  Domaine::SUPPRIMER_DOMAINE($_GET['deleteD']);

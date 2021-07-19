@@ -2,7 +2,7 @@
    <footer class="sticky-footer bg-white">
         <div class="container my-auto">
           <div class="copyright text-center my-auto">
-            <span> Copyright &copy; Mairie de Port Bouet <?php echo date('d-m-Y'); ?> <br> <a href="#">N'DAH TASSI ANGE CONSTANT </a><br> NTAC </span>
+            <span> Copyright &copy; Mairie de Port Bouet <?php echo date('d-m-Y'); ?> <br> <a href="mailto:angendah@gmail.com">N'DAH TASSI ANGE CONSTANT </a><br> NTAC </span>
           </div>
         </div>
       </footer>

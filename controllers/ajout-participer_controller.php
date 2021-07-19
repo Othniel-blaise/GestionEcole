@@ -1,5 +1,7 @@
 <?php
-
+if ($_SESSION['LIBELLE_ROLE'] != "Admin" AND $_SESSION['LIBELLE_ROLE'] != "Utilisateur") {
+    redirect('autorisation');
+  }
 if (isset($_POST['ajoutParticiper'])) {
 
     $association = htmlspecialchars($_POST['association']);

@@ -1,4 +1,7 @@
 <?php 
+  if ($_SESSION['LIBELLE_ROLE'] == "") {
+	redirect('autorisation');
+  }
   if ($_GET['id_user']) {
        $id_user = htmlspecialchars($_GET['id_user']);
        $Utilisateur = new Utilisateur($id_user);
@@ -34,7 +37,9 @@ if (isset($_POST['modifyPhoto'])) {
  			$erreur="Votre Photo de Profil ne doit pas depasser 2MO";
  		}
 
- 	}
+ 	}else{
+		$erreur = "Choisissez une Photo";
+	}
  }
 
 

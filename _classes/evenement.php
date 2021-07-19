@@ -38,7 +38,7 @@ class Evenement
     static function GetAllevenementInfo() {
 
         global $db;
-        $req = $db->fetch('SELECT * FROM evenement,association, type_evenement WHERE association.code_association=evenement.code_association', []);
+        $req = $db->fetch('SELECT * FROM evenement,association, type_evenement, participer WHERE association.CODE_ASSOCIATION=participer.CODE_ASSOCIATION and evenement.CODE_EVENEMENT=participer.CODE_EVENEMENT', []);
         return $req;
 
     }

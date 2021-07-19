@@ -6,6 +6,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="icon" href="assets/fichier/images/Logo.png" type="image/png">
   <meta name="description" content="">
   <meta name="author" content="">
 
@@ -49,9 +50,7 @@
           <i class="fas fa-fw fa-tachometer-alt"></i>
           <span>Tableau de bord</span></a>
       </li>
-
-<?php if ( $_SESSION['LIBELLE_ROLE'] == "ADMINISTRATEUR"): ?>
-
+      <?php if ( $_SESSION['LIBELLE_ROLE'] == "Admin"): ?>
       <div class="sidebar-heading">
         ESPACE ADMIN
       </div>
@@ -66,11 +65,10 @@
           <span>Liste des Utilisateurs</span></a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="liste-role-fonction-direction">
+        <a class="nav-link" href="util">
           <i class="fas fa-fw fa-wrench"></i>
           <span>Utilitées</span></a>
       </li>
-
       <?php endif ?>  <!--Menu Admin-->
       <!-- Divider -->
       <hr class="sidebar-divider">
@@ -79,12 +77,13 @@
       <div class="sidebar-heading">
         Espace Association
       </div>
+      <?php if ( $_SESSION['LIBELLE_ROLE'] == "Utilisateur" OR $_SESSION['LIBELLE_ROLE'] == "Admin"): ?>
       <li class="nav-item">
         <a class="nav-link" href="ajout-association">
           <i class="fas fa-fw fa-handshake"></i>
           <span>Ajouter une Association</span></a>
       </li>
-
+      <?php endif ?> 
       <li class="nav-item">
         <a class="nav-link" href="liste-association">
           <i class="fas fa-fw fa-list"></i>
@@ -92,7 +91,7 @@
       </li>
 
       <li class="nav-item">
-        <a class="nav-link" href="liste-utilisateur">
+        <a class="nav-link" href="liste-document">
           <i class="fas fa-fw fa-folder-open"></i>
           <span>Documents</span></a>
       </li>
@@ -122,12 +121,30 @@
         </a>
         <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
           <div class="bg-white py-2 collapse-inner rounded">
-            <h6 class="collapse-header">Liste des Localités:</h6>
-            <a class="collapse-item" href="#">Vridi</a>
-            <a class="collapse-item" href="#">Aéroport</a>
-            <a class="collapse-item" href="#">Derrière Warf</a>
-            <a class="collapse-item" href="#">Adjouffou</a>
-            <a class="collapse-item" href="#">...</a>
+            <h6 class="collapse-header">ASSISTANCE :</h6>
+            <?php if ( $_SESSION['LIBELLE_ROLE'] == "Admin" OR $_SESSION['LIBELLE_ROLE'] == "Utilisateur"): ?>
+            <a class="collapse-item" href="ajout-assistance">Ajout</a>
+            <?php endif ?>
+            <a class="collapse-item" href="liste-assistance">Liste</a>
+            <a class="collapse-item" href="recherche-assistance">Recherche</a>
+            <h6 class="collapse-header">EVENEMENT :</h6>
+            <?php if ( $_SESSION['LIBELLE_ROLE'] == "Admin" OR $_SESSION['LIBELLE_ROLE'] == "Utilisateur"): ?>
+            <a class="collapse-item" href="ajout-evenement">Ajout</a>
+            <?php endif ?>
+            <a class="collapse-item" href="evenement-participer">Liste</a>
+            <?php if ( $_SESSION['LIBELLE_ROLE'] == "Admin" OR $_SESSION['LIBELLE_ROLE'] == "Utilisateur"): ?>
+            <a class="collapse-item" href="ajout-participer">Associer un évènement</a>
+            <?php endif ?>
+            <a class="collapse-item" href="recherche-evenement">Recherche</a>
+            <h6 class="collapse-header">Formation :</h6>
+            <?php if ( $_SESSION['LIBELLE_ROLE'] == "Admin" OR $_SESSION['LIBELLE_ROLE'] == "Utilisateur"): ?>
+            <a class="collapse-item" href="ajout-formation">Ajout</a>
+            <?php endif ?>
+            <a class="collapse-item" href="formation-suivie">Liste</a>
+            <?php if ( $_SESSION['LIBELLE_ROLE'] == "Admin" OR $_SESSION['LIBELLE_ROLE'] == "Utilisateur"): ?>
+            <a class="collapse-item" href="ajout-suivre">Associer une formation</a>
+            <?php endif ?>
+            <a class="collapse-item" href="recherche-formation">Recherche</a>
           </div>
         </div>
       </li>
@@ -148,31 +165,20 @@
         </a>
         <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
           <div class="bg-white py-2 collapse-inner rounded">
+          <?php if ( $_SESSION['LIBELLE_ROLE'] == "Admin" OR
+           $_SESSION['LIBELLE_ROLE'] == "Utilisateur"): ?>
             <h6 class="collapse-header">Ajouter un membre</h6>
-            <a class="collapse-item" href="#">Du Bureau</a>
-            <a class="collapse-item" href="#">Fondateurs</a>
-            <a class="collapse-item" href="#">Au Commissaires Comptes</a>
+            <a class="collapse-item" href="ajout-bureau">Du Bureau</a>
+            <a class="collapse-item" href="ajout-fondateur">Fondateurs</a>
+            <a class="collapse-item" href="ajout-commissaire">Au Commissaires Comptes</a>
+            <?php endif ?>
             <div class="collapse-divider"></div>
             <h6 class="collapse-header">Liste des membres:</h6>
-            <a class="collapse-item" href="#">Du Bureau</a>
-            <a class="collapse-item" href="#">Fondateurs</a>
-            <a class="collapse-item" href="#">Commissaires Comptes</a>
+            <a class="collapse-item" href="liste-bureau">Du Bureau</a>
+            <a class="collapse-item" href="liste-fondateur">Fondateurs</a>
+            <a class="collapse-item" href="liste-commissaire">Commissaires Comptes</a>
           </div>
         </div>
-      </li>
-
-      <!-- Nav Item - Charts -->
-      <li class="nav-item">
-        <a class="nav-link" href="charts.html">
-          <i class="fas fa-fw fa-chart-area"></i>
-          <span>Charts</span></a>
-      </li>
-
-      <!-- Nav Item - Tables -->
-      <li class="nav-item active">
-        <a class="nav-link" href="tables.html">
-          <i class="fas fa-fw fa-table"></i>
-          <span>Tables</span></a>
       </li>
 
       <!-- Divider -->

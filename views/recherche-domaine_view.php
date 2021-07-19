@@ -45,7 +45,7 @@ include('includes/header.php');
                           <?php foreach($association as $ligne) { ?>
                           <tr>
                               <td><?= $ligne['association'] ?></td>
-                              <td><?= $ligne['membre'] ?></td>
+                              <td><?= $ligne['membre']." ".$ligne['prenom'] ?></td>
                               <td><?= $ligne['contact'] ?></td>
                               <td><?= $ligne['mail'] ?></td>
                               <td><?= $ligne['date'] ?>
@@ -55,7 +55,7 @@ include('includes/header.php');
                         <?php endif; ?>
 
                         <?php if (!$size) : ?>
-                          <span style="color: red">*Aucun enregistrements trouvé</span>
+                          <span style="color: red">*Aucun enregistrement trouvé</span>
                         <?php endif; ?>
                     </tbody>
                 </table>

@@ -50,7 +50,7 @@
                   <div class="col-sm-4 mb-3 mb-sm-0">
                     <label for="localite">Localisation du Siège <span style="color: red">*</span></label>
                     <select class="form-control" id="localite" name="localite" palceholder="localite">
-                      <option value=""></option>
+                      <option value="">---Choisir---</option>
                      <?php foreach ($listeDesLocalites as $key => $Localite): ?>
                             <option value="<?=$Localite['CODE_LOCALITE']?>"><?=$Localite['LIBELLE_LOCALITE']?></option>
                      <?php endforeach ?>
@@ -78,7 +78,7 @@
                   <div class="col-sm-4 mb-3 mb-sm-0">
                     <label for="id_fonction">Type d'association<span style="color: red">*</span></label>
                     <select class="form-control" id="type_association" name="type_association" palceholder="">
-                      <option value=""></option>
+                      <option value="">---Choisir---</option>
                      <?php foreach ($listeTypeAssociation as $key => $association): ?>
                             <option value="<?=$association['CODE_TYPE_ASSOCIATION']?>"><?=$association['LIBELLE_TYPE_ASSOCIATION']?></option>
                      <?php endforeach ?>
@@ -88,7 +88,7 @@
                   <div class="col-sm-4 mb-3 mb-sm-0">
                     <label for="genre">Genre<span style="color: red">*</span></label>
                     <select class="form-control" id="genre" name="genre" palceholder="">
-                      <option value=""></option>
+                      <option value="">---Choisir---</option>
                      <?php foreach ($listeGenre as $key => $Genre): ?>
                             <option value="<?=$Genre['CODE_GENRE']?>"><?=$Genre['LIBELLE_GENRE']?></option>
                      <?php endforeach ?>
@@ -118,7 +118,7 @@
                   <h4 class="h6 text-gray-900 mb-4 tex-center"><u><b>Création d'une association</b></u></h4>
                 <div class="form-group row">
                   <div class="col-sm-6 mb-3 mb-sm-0">
-                    <label for="bureau">Membres du Bureau <span style="color: red">*</span> </label>
+                    <label for="bureau">Membres du Bureau Exécutif   <span style="color: red">*</span> </label>
                     <input type="file" class="form-control-file" id="bureau" name="bureau" placeholder="" value="<?php if(isset($nom_user)) { echo $nom_user; }?>">
                   </div>
                   <div class="col-sm-6 mb-3 mb-sm-0">
@@ -128,7 +128,7 @@
                 </div>
                 <div class="form-group row">
                   <div class="col-sm-6 mb-3 mb-sm-0">
-                    <label for="commissaire">Commissariat aux Compte <span style="color: red">*</span></label>
+                    <label for="commissaire">Commissaires aux Comptes <span style="color: red">*</span></label>
                     <input type="file" class="form-control-file" id="commissaire" name="commissaire" placeholder="" value="<?php if(isset($nom_user)) { echo $nom_user; }?>">
                   </div>
                   <div class="col-sm-6 mb-3 mb-sm-0">
@@ -157,16 +157,16 @@
                   <h4 class="h6 text-gray-900 mb-4 tex-center"><u><b>Président</b></u></h4>
                 <div class="form-group row">
                   <div class="col-sm-4 mb-3 mb-sm-0">
-                    <label for="nomp">Nom</label>
+                    <label for="nomp">Nom <span style="color: red">*</span></label>
                     <input type="text" class="form-control" id="nomp" name="nomp" placeholder="" value="<?php if(isset($prenom_user)) { echo $prenom_user; }?>">
                   </div>
                   <div class="col-sm-4">
-                    <label for="prenomp">Prénom</label>
+                    <label for="prenomp">Prénom <span style="color: red">*</span></label>
                     <input type="text" class="form-control " id="prenomp" name="prenomp"placeholder="" value="<?php 
                     if(isset($matricule_user)) { echo $matricule_user; }?>">
                   </div>
                   <div class="col-sm-4">
-                    <label for="nump">Numéro de Téléphone</label>
+                    <label for="nump">Numéro de Téléphone <span style="color: red">*</span></label>
                     <input type="tel" class="form-control " id="nump" name="nump" placeholder="" value="<?php if(isset($numero_user)) { echo $numero_user; }?>">
                   </div>
                 </div>
@@ -177,7 +177,7 @@
                     <input type="email" class="form-control " id="emailp" name="emailp" placeholder="" value="<?php if(isset($email_user)) { echo $email_user; }?>">
                   </div>
                   <div class="col-sm-8 mb-3 mb-sm-0">
-                    <label for="photop">Photo de profil</label>
+                    <label for="photop">Photo de profil <span style="color: red">*</span></label>
                     <input type="file" class="form-control " id="photop" name="photop" placeholder="" value="">
                   </div>
                   
@@ -185,16 +185,16 @@
                 <h4 class="h6 text-gray-900 mb-4 tex-center"><u><b>Secrétaire</b></u></h4>
                 <div class="form-group row">
                   <div class="col-sm-4 mb-3 mb-sm-0">
-                    <label for="nom_se">Nom</label>
+                    <label for="nom_se">Nom <span style="color: red">*</span></label>
                     <input type="text" class="form-control" id="nom_se" name="nom_se" placeholder="" value="<?php if(isset($prenom_user)) { echo $prenom_user; }?>">
                   </div>
                   <div class="col-sm-4">
-                    <label for="prenom_se">Prénom</label>
+                    <label for="prenom_se">Prénom <span style="color: red">*</span></label>
                     <input type="text" class="form-control " id="prenom_se" name="prenom_se"placeholder="" value="<?php 
                     if(isset($matricule_user)) { echo $matricule_user; }?>">
                   </div>
                   <div class="col-sm-4">
-                    <label for="num_se">Numéro de Téléphone</label>
+                    <label for="num_se">Numéro de Téléphone <span style="color: red">*</span></label>
                     <input type="tel" class="form-control " id="num_se" name="num_se" placeholder="" value="<?php if(isset($numero_user)) { echo $numero_user; }?>">
                   </div>
                 </div>

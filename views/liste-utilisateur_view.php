@@ -56,10 +56,9 @@ include('includes/header.php');
               <td><?= $ligne['LIBELLE_ROLE'] ?></td>
               <td><?= $ligne['LIBELLE_FONCTION'] ?></td>
               <th>
-                <a href="modification-utilisateur-admin?id_user=<?=$ligne['ID_USER']?>" ><i style="color: green;" class="fa fa-edit"></i></a>
+                <a  href="modification-utilisateur-admin?id_user=<?=$ligne['ID_USER']?>" ><i style="color: green;" class="fa fa-edit"></i></a>
                 <a href="forgot-password?id_user=<?=$ligne['ID_USER']?>" ><i style="color: orange;" class="fa fa-key"></i></a>
                 <a href="?delete=<?=$ligne['ID_USER']?>" ><i style="color: red;" class="fa fa-trash"></i></a>
-                <a href="pdf" ><i style="color: blue;" class="fa fa-print"></i></a>
              </th>
             </tr>
             <?php } ?>

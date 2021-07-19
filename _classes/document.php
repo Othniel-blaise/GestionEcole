@@ -9,11 +9,11 @@ class Document
     PUBLIC $CODE_TYPE_DOCUMENT;
     public $CODE_ASSOCIATION;
     PUBLIC $NOM_FICHIER;    
-    function __construct($CODE_DOMAINE)
+    function __construct($CODE_FICHIER)
     {
         global $db;
 
-        $CODE_DOMAINE = str_secur($CODE_FICHIER);
+        $CODE_FICHIER = str_secur($CODE_FICHIER);
 
         $req = $db->fetch('SELECT * FROM DOCUMENT WHERE CODE_FICHIER = ?', [$CODE_FICHIER], false);
         $data = $req;
@@ -32,50 +32,59 @@ class Document
 
     }
 
-        static function LISTE_DOMAINE() {
+        static function LISTE_FICHIER() {
 
         global $db;
 
-        $req = $db->fetch('SELECT * FROM `DOMAINE`', [], true);
+        $req = $db->fetch('SELECT * FROM `DOCUMENT`', [], true);
         return $req;
 
     }
 
-    static function SUPPRIMER_DOMAINE($CODE_DOMAINE)
+    static function LISTE_FICHIER_INFO() {
+
+        global $db;
+
+        $req = $db->fetch('SELECT * FROM DOCUMENT,ASSOCIATION,TYPE_DOCUMENT WHERE association.CODE_ASSOCIATION=DOCUMENT.CODE_ASSOCIATION AND DOCUMENT.CODE_TYPE_DOCUMENT=TYPE_DOCUMENT.CODE_TYPE_DOCUMENT', [], true);
+        return $req;
+
+    }
+
+    static function SUPPRIMER_FICHIER($CODE_FICHIER)
     {
         global $db;
 
-        $CODE_DOMAINE = str_secur($CODE_DOMAINE);
+        $CODE_FICHIER = str_secur($CODE_FICHIER);
 
         $req = $db->fetch('
             DELETE 
-            FROM DOMAINE  
-            WHERE CODE_DOMAINE= ?
+            FROM FICHIER  
+            WHERE CODE_FICHIER= ?
             ',
-            [$CODE_DOMAINE], false);
+            [$CODE_FICHIER], false);
         $data = $req;
         return $data;
     }
 
 
-     static function MODIFIER_DOMAINE($LIBELLE_DOMAINE, $CODE_DOMAINE)
+     static function MODIFIER_FICHIER($LIBELLE_FICHIER, $CODE_FICHIER)
     {
         global $db;
 
-        $CODE_DOMAINE = str_secur($CODE_DOMAINE);
-        $LIBELLE_DOMAINE = str_secur($LIBELLE_DOMAINE);
-        $curentDOMAINE = new DOMAINE($CODE_DOMAINE);
+        $CODE_FICHIER = str_secur($CODE_FICHIER);
+        $LIBELLE_FICHIER = str_secur($LIBELLE_FICHIER);
+        $curentFICHIER = new FICHIER($CODE_FICHIER);
 
-        if (($curentDOMAINE->CODE_DOMAINE != null) )
+        if (($curentFICHIER->CODE_FICHIER != null) )
         {
            $reqProduct = $db->fetch('
-                UPDATE `DOMAINE` SET `CODE_DOMAINE` = ?, `LIBELLE_DOMAINE` = ? WHERE `DOMAINE`.`CODE_DOMAINE` = ?',[$LIBELLE_DOMAINE,], false);
+                UPDATE `FICHIER` SET `CODE_FICHIER` = ?, `LIBELLE_FICHIER` = ? WHERE `FICHIER`.`CODE_FICHIER` = ?',[$LIBELLE_FICHIER,], false);
 
             return $reqProduct;
 
         }else
         {
-            echo 'DOMAINE INEXISTANT';
+            echo 'FICHIER INEXISTANT';
         }
 
     }
