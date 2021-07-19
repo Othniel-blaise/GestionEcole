@@ -42,10 +42,21 @@ static function RechercheAssistance($date_debut,$date_fin) {
     global $db;
     $date_debut = $_POST['date_debut'];
     $date_fin = $_POST['date_fin'];
-    $req = $db->fetch('SELECT * FROM assistance,association, type_assistance WHERE association.code_association=assistance.code_association AND DATE_ASSISTANCE BETWEEN $date_debut AND $date_fin ORDER BY DATE_ASSISTANCE desc ', [$date_debut,$date_fin]);
-    return $req;
+    $req = $db->fetch('SELECT * FROM assistance,association, type_assistance WHERE association.code_association=assistance.code_association AND DATE_ASSISTANCE BETWEEN ? AND ? ORDER BY DATE_ASSISTANCE desc ', [$date_debut,$date_fin]);
+   return $req ;
 
 }
+static function RechercheAssistanceValeur($date_debut,$date_fin) {
+
+    global $db;
+    $date_debut = $_POST['date_debut'];
+    $date_fin = $_POST['date_fin'];
+    $req = $db->fetch('SELECT SUM(VALEUR_ASSISTANCE) AS valeur FROM assistance,association, type_assistance WHERE association.code_association=assistance.code_association AND DATE_ASSISTANCE BETWEEN ? AND ? ORDER BY DATE_ASSISTANCE desc ', [$date_debut,$date_fin]);
+   return $req ;
+
+}
+
+
 
     static function GetAllAssistanceInfo() {
 

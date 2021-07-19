@@ -39,15 +39,15 @@
                 <div class="form-group row">
                   <div class="col-sm-4 mb-3 mb-sm-0">
                     <label for="valeur">Valeur</label>
-                    <input type="text" class="form-control " id="valeur" name="valeur" placeholder="" value="<?php if(isset($email_user)) { echo $email_user; }?>">
+                    <input type="text" class="form-control " id="valeur" name="valeur" placeholder="" value="<?php if(isset($valeur)) { echo $valeur; }?>">
                   </div>
                   <div class="col-sm-4">
                     <label for="date">Date</label>
-                    <input type="date" class="form-control " id="date" name="date" placeholder="" value="<?php if(isset($numero_user)) { echo $numero_user; }?>">
+                    <input type="date" class="form-control " id="date" name="date" placeholder="" value="<?php if(isset($date)) { echo $date; }?>">
                   </div>
                   <div class="col-sm-4">
                     <label for="lib_assistance">Observation</label>
-                    <input type="text" class="form-control " id="lib_assistance" name="lib_assistance" placeholder="" value="<?php if(isset($numero_user)) { echo $numero_user; }?>">
+                    <input type="text" class="form-control " id="lib_assistance" name="lib_assistance" placeholder="" value="<?php if(isset($lib_assistance)) { echo $lib_assistance; }?>">
                   </div>
                 </div>
                 <div class="form-group row">

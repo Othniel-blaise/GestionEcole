@@ -13,7 +13,7 @@
             <div class="p-5">
               <div class="text-center">
                 <h1 class="h1 text-gray-900 mb-4">
-                PLATEFORME DE GESTION DES ASSOCIATIONS AFFILIEES A LA MAIRIE DE PORT-BOUËT <br><i class="fas fa-handshake fa-2x text-gray-300"></i></h1>
+                TABLEAU DE BORD DU LOGICIEL DE GESTION DES ASSOCIATIONS AFFILIEES <br> A LA MAIRIE DE PORT-BOUËT <br><i class="fas fa-handshake fa-2x text-gray-300"></i></h1>
               </div>
             </div>
              <div class="row">

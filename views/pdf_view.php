@@ -31,7 +31,7 @@ class myPDF extends FPDF
         $this->Ln(15);
 
         $this->SetFont('Times','',12);
-        $this->Cell(29,4,utf8_decode('Identifiant :'),0,0,'C');
+        $this->Cell(29,4,utf8_decode('Identifiant :').$infoAssociation[0]['CODE_SSOCIATION'],0,0,'C');
         $this->Cell(20 ,4,'',0,0,'C');
         $this->Ln(10);
         $this->Cell(40,4,utf8_decode('Nom de structure :'),0,0,'C');

@@ -17,11 +17,11 @@
                 <div class="form-group row">
                   <div class="col-sm-4">
                     <label for="date_debut">DE :</label>
-                    <input type="date" class="form-control " id="date_debut" name="date_debut" placeholder="" value="<?php if(isset($numero_user)) { echo $numero_user; }?>">
+                    <input type="date" class="form-control " id="date_debut" name="date_debut" placeholder="" value="<?php if(isset($_POST['date_debut'])) { echo $_POST['date_debut']; }?>">
                   </div>
                   <div class="col-sm-4">
                     <label for="date_fin">A :</label>
-                    <input type="date" class="form-control " id="date_fin" name="date_fin" placeholder="" value="<?php if(isset($numero_user)) { echo $numero_user; }?>">
+                    <input type="date" class="form-control " id="date_fin" name="date_fin" placeholder="" value="<?php if(isset($_POST['date_fin'])) { echo $_POST['date_fin']; }?>">
                   </div>
                   <div class="col-sm-4">
                     <label for=""></label>
