@@ -30,7 +30,7 @@ class Formation
     static function GetAllFormation() {
 
         global $db;
-        $req = $db->fetch('SELECT * FROM formation', []);
+        $req = $db->fetch('SELECT * FROM formation ORDER BY CODE_FORMATION DESC', []);
         return $req;
 
     }

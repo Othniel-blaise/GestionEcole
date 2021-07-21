@@ -30,7 +30,7 @@ class Evenement
     static function GetAllEvenement() {
 
         global $db;
-        $req = $db->fetch('SELECT * FROM evenement', []);
+        $req = $db->fetch('SELECT * FROM evenement ORDER BY CODE_EVENEMENT DESC', []);
         return $req;
 
     }
@@ -41,6 +41,16 @@ class Evenement
         $req = $db->fetch('SELECT * FROM evenement,association, type_evenement, participer WHERE association.CODE_ASSOCIATION=participer.CODE_ASSOCIATION and evenement.CODE_EVENEMENT=participer.CODE_EVENEMENT', []);
         return $req;
 
+    }
+
+    static function RechercheEvenement($date_debut,$date_fin) {
+
+        global $db;
+        $date_debut = $_POST['date_debut'];
+        $date_fin = $_POST['date_fin'];
+        $req = $db->fetch('SELECT * FROM evenement,association, type_evenement, participer WHERE association.CODE_ASSOCIATION=participer.CODE_ASSOCIATION AND evenement.CODE_EVENEMENT=participer.CODE_EVENEMENT AND DATE_EVENEMENT BETWEEN ? AND ? ORDER BY DATE_EVENEMENT desc ', [$date_debut,$date_fin]);
+       return $req ;
+    
     }
 
    
