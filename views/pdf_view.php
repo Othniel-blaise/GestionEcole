@@ -1,87 +1,209 @@
 <?php
-require('fpdf/fpdf.php');
-class myPDF extends FPDF
-{
+ //recuperation
+ // echo '<pre>';
+  //die(var_dump($resultats));
+
+    // Créer nouveau PDF
+    $pdf = new TCPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
+
+    // set document information
+    $pdf->SetCreator(PDF_CREATOR);
+    $pdf->SetAuthor('N\'DAH CONSTANT');
+    $pdf->SetTitle($eleve[0]["NOM"]);
+
+
+
+    $pdf->SetFont("Times", '', 11);
+    // remove default header/footer
+    $pdf->setPrintHeader(false);
+    $pdf->setPrintFooter(false);
+
+    $pdf->AddPage();
+
+    // La facture
+
+    if (!isset($_SESSION['post']))
+    {
+        $fiche = '
+        <style type="text/css">
+            img
+            {
+                width: 800%;
+            }
+            p{
+                
+                font-size: 10px;
+            }
+            tr, td
+            {
+                HEIGHT="90";
+                line-height: 20px;
+            }
+            td
+            {
+                HEIGHT="90";
+            }
+        
+        </style>
+        
+        <page backtop="10mm" backleft="10mm" backright="10mm" backbottom="10mm">
+        
+        <table  align="left">
+        <tr>
+        <td><img style="width:100px; height:90px;" src="'.$ECOLE[0]["LOGO"].'" ></td>
+        <td align="center" colspan="3" style="font-size:15px; color:;"> SUIVI DE PAIEMENT <br><br></td>
+        <td align="center"><img src="assets/img/img.jpg" ></td>
+    </tr><br>
+
+    <tr>
+                <td>Matricule Ecole  :</td>
+                <td colspan="2">'.($eleve[0]["MATRICULE_ECOLE"]).'</td>
+            
+            </tr>
+
+    <tr>
+                    <td>Nom  :</td>
+                    <td colspan="2">'.mb_strtoupper($eleve[0]["NOM"]).'</td>
+                   
+                
+                </tr>
+                <tr>
+                    <td>Prenoms :</td>
+                    <td colspan="2">'.mb_strtoupper($eleve[0]["PRENOM"]).'</td>
+                    <td rowspan="5"  align="right" ><img style="width:100px; height:90px;" src="'.$eleve[0]["PHOTO"].'"></td>
+                </tr>
+                <tr>
+                    <td>Sexe :</td>
+                    <td>'.mb_strtoupper($eleve[0]["SEXE"]).'</td>
+                    
+                </tr>
+                <tr>
+                    <td>Date de Naissance :</td>
+                    <td>'.date('d/m/Y',strtotime($eleve[0]["DATE_NAISSANCE"] )).'</td>
+                    
+                </tr>
+                <tr>
+                    <td>Lieu de Naissance :</td>
+                    <td>'.mb_strtoupper($eleve[0]["LIEU_NAISSANCE"], 'UTF8').'</td>
+                    
+                </tr>
+
+                <tr>
+                <td>Classe :</td>
+                <td>'.mb_strtoupper($eleve[0]["LIBELLE_SECTION"], 'UTF8').'</td>
+                
+            </tr>
+   
+        </table>    
+
+        <table class="table table-hover right-divider hidden-sm hidden-xs">
+        <hr>
+        <thead>
+          <tr>
+            <th>VERSEMENTS</th>
+            <th>DATE</th>
+            <th>MONTANT</th>
+          </tr>
+         
+        </thead>
+   
+        <tbody>
+        <?php
+    foreach($eleve as $ligne) {
+  ?>
+  
+    <tr >
+    <td>'.$resultats[0]["LIBELLE_TYPE_VERSEMENT"].'</td>
+    <td>'.$resultats[0]["DATE_PAIEMENT"].'</td>
+    <td>'.$resultats[0]["MONTANT_PAIEMENT"].'</td>
+    </tr>
     
-    function header()
-    {
-        $this->Image('Logo.png',30,6,30);
-        $this->Image('2.jpg',165,60,30);
-        $this->SetFont('Times','B',6);
-        $this->Cell(70,65,utf8_decode(('COMMUNE DE PORT BOUËT')),0,0,'C');
-        $this->Ln(3);
-        $this->Cell(70,65,'-------------------------------',0,0,'C');
-        $this->Ln(3);
-        $this->Cell(70,65,utf8_decode('DIRECTION DES ACTIVITES CULTURELLES ET DE'),0,0,'C');
-        $this->Ln(3);
-        $this->Cell(70,65,utf8_decode('PROMOTION HUMAINE (DACPH)'),0,0,'C');
-        $this->Cell(200,4,utf8_decode('REPUBLIQUE DE CÔTE DIVOIRE'),0,0,'C');
-        $this->Ln(3);
-        $this->Cell(340,4,'---------------------------------',0,0,'C');
-        $this->Ln(3);
-        $this->Cell(340,4,utf8_decode('UNION-DISCIPLINE-TRAVAIL'),0,0,'C');
-        $this->Ln(15);
-        $date = date('d-m-y');
-        $this->SetFont('Times','B',9);
-        $this->Cell(330,4,utf8_decode('Fait à Port-Bouët le : '.$date) ,0,0,'C');
-        $this->Ln(30);
-        $this->SetFont('Times','U',17);
-        $this->Cell(130,4,utf8_decode("FICHE IDENTIFICATION D'UNE ASSOCIATION"),0,0,'C');
-        $this->Ln(15);
-        
-        $this->SetFont('Times','',12);
-        $nom = $infoAssociation['NOM_ASSOCIATION'];
-        $this->Cell(29,4,utf8_decode('Identifiant : '.$nom),0,0,'C');
-        $this->Ln(10);
-        $this->Cell(40,4,utf8_decode('Nom de structure :'),0,0,'C');
-        $this->Ln(10);
-        $this->Cell(40,4,utf8_decode('Date de création :'),0,0,'C');
-        $this->Ln(10);;
-        $this->Cell(65,4,utf8_decode('Numéro agrement ou récipissé :'),0,0,'C');
-        $this->Ln(10);
-        $this->Cell(42,4,utf8_decode('Numéro DACPH :'),0,0,'C');
-        $this->Ln(10);
-        $this->Cell(47,4,utf8_decode('Domaine intervention:'),0,0,'C');
-        $this->Ln(10);
-        $this->Cell(47,4,utf8_decode('Localisation du siege :'),0,0,'C');
-        $this->Ln(10);
-        $this->Cell(46,4,utf8_decode('Nombre dadherents :'),0,0,'C');
-        $this->Ln(10);
-        $this->Cell(37,4,utf8_decode('Objectifs visés :'),0,0,'C');
-        $this->Ln(10);
-        $this->Cell(52,4,utf8_decode('Sources de financement :'),0,0,'C');
-        $this->Ln(10);
-        $this->Cell(39,4,utf8_decode('Activités phares :'),0,0,'C');
-        $this->Ln(10);
-        $this->Cell(38,4,utf8_decode('Raison Sociale :'),0,0,'C');
-        $this->Ln(10);
-        $this->Cell(42,4,utf8_decode('Nom du président :'),0,0,'C');
-        $this->Ln(10);
-        $this->Cell(25,4,utf8_decode('Contact :'),0,0,'C');
-        $this->Ln(10);
-        $this->Cell(23,4,utf8_decode('Email :'),0,0,'C');
-        $this->Ln(10);
-        $this->Cell(42,4,utf8_decode('Nom du secrétaire :'),0,0,'C');
-        $this->Ln(10);
-        $this->Cell(25,4,'Contact :',0,0,'C');   
-        
-        
+    <tr >
+    <td>'.$resultats[1]["LIBELLE_TYPE_VERSEMENT"].'</td>
+    <td>'.$resultats[1]["DATE_PAIEMENT"].'</td>
+    <td>'.$resultats[1]["MONTANT_PAIEMENT"].'</td>
+    </tr>
+    <tr >
+    <td>'.$resultats[2]["LIBELLE_TYPE_VERSEMENT"].'</td>
+    <td>'.$resultats[2]["DATE_PAIEMENT"].'</td>
+    <td>'.$resultats[2]["MONTANT_PAIEMENT"].'</td>
+    </tr>
+    <tr >
+    <td>'.$resultats[3]["LIBELLE_TYPE_VERSEMENT"].'</td>
+    <td>'.$resultats[3]["DATE_PAIEMENT"].'</td>
+    <td>'.$resultats[3]["MONTANT_PAIEMENT"].'</td>
+    </tr>
+    <tr >
+    <td>'.$resultats[4]["LIBELLE_TYPE_VERSEMENT"].'</td>
+    <td>'.$resultats[4]["DATE_PAIEMENT"].'</td>
+    <td>'.$resultats[4]["MONTANT_PAIEMENT"].'</td>
+    </tr>
+    <tr >
+    <td>'.$resultats[5]["LIBELLE_TYPE_VERSEMENT"].'</td>
+    <td>'.$resultats[5]["DATE_PAIEMENT"].'</td>
+    <td>'.$resultats[5]["MONTANT_PAIEMENT"].'</td>
+    </tr>
+    <tr >
+    <td>'.$resultats[6]["LIBELLE_TYPE_VERSEMENT"].'</td>
+    <td>'.$resultats[6]["DATE_PAIEMENT"].'</td>
+    <td>'.$resultats[6]["MONTANT_PAIEMENT"].'</td>
+    </tr>
+    <tr >
+    <td>'.$resultats[7]["LIBELLE_TYPE_VERSEMENT"].'</td>
+    <td>'.$resultats[7]["DATE_PAIEMENT"].'</td>
+    <td>'.$resultats[7]["MONTANT_PAIEMENT"].'</td>
+    </tr>
+    <tr >
+    <td>'.$resultats[8]["LIBELLE_TYPE_VERSEMENT"].'</td>
+    <td>'.$resultats[8]["DATE_PAIEMENT"].'</td>
+    <td>'.$resultats[8]["MONTANT_PAIEMENT"].'</td>
+    </tr>
+    <?php } ?>
+        </tbody>
+      </table>
+      <table class="table table-hover right-divider hidden-sm hidden-xs">
+      <tr >
+      <td></td>
+      <td><span align="rigth" style="font-size:15px; color:;"><i>Total :
+      </i></span></td>
+      <td><span  style="font-size:15px; color:;"><i>'.($montant[0]['montant']). ' CFA
+      </i></span></td>
+      </tr>
+      <tr >
+      <td></td>
+      <td><span align="rigth" style="font-size:15px; color:;"><i>Reste :
+      </i></span></td>
+      <td><span  style="font-size:15px; color:;"><i>'.($eleve[0]["SCOLARITE"] + $eleve[0]["ANNEXE"]- $montant[0]['montant']). ' CFA
+      </i></span></td>
+      </tr>
+    </table>
+
+      <div>
+      <p align="center"><i>'.mb_strtoupper($ECOLE[0]["NOM_ECOLE"], 'UTF-8').'
+      </i></p>
+      <table>
+     
+
+      <tr>
+      <td colspan="3"  align="rigth">Fait à Abidjan le ' .date('d/m/Y').'</td>
+     </tr>
+      </table>
+        </page>    
+    ';
     }
-    function Footer()
+    else
     {
-        // Positionnement à 1,5 cm du bas
-        $this->SetY(-20);
-        // Police Arial italique 8
-        $this->SetFont('times','I',14);
-        // Numéro de page
-        $this->Cell(0,10,utf8_decode('Pour une vie associative plus dynamique à Port-Bouët'),0,0,'C');
+        $fiche = "<h1>Erreur 404</h1>";
     }
-}
+
+    // Output the HTML content
+    $pdf->writeHTML($fiche, true, false, true, false, '');
+
+    $pdf->lastPage();
 
 
-$pdf = new myPDF();
-$pdf->AliasNbPages();
-$pdf->AddPage();
-$pdf->Output(dest:'', name:'', isUTF8:true);
+    ob_clean();
+    ///die($pdf->Output($file, 'I'));
 
-?>
+    $pdf->Output('ETAT', 'I');
+

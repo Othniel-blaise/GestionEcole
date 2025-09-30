@@ -1,62 +1,74 @@
-   <!-- Footer -->
-   <footer class="sticky-footer bg-white">
-        <div class="container my-auto">
-          <div class="copyright text-center my-auto">
-            <span> Copyright &copy; Mairie de Port Bouet <?php echo date('d-m-Y'); ?> <br> <a href="mailto:angendah@gmail.com">N'DAH TASSI ANGE CONSTANT </a><br> NTAC </span>
-          </div>
-        </div>
-      </footer>
-      <!-- End of Footer -->
 
-    </div>
-    <!-- End of Content Wrapper -->
-
-  </div>
-  <!-- End of Page Wrapper -->
-
-  <!-- Scroll to Top Button-->
-  <a class="scroll-to-top rounded" href="#page-top">
-    <i class="fas fa-angle-up"></i>
-  </a>
-
-  <!-- Logout Modal-->
-  <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="exampleModalLabel">Prêt(e) à partir?</h5>
-          <button class="close" type="button" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">×</span>
-          </button>
-        </div>
-        <div class="modal-body">Sélectionnez "Déconnexion" ci-dessous si vous êtes prêt(e) à mettre fin à votre session en cours.</div>
-        <div class="modal-footer">
-          <button class="btn btn-secondary" type="button" data-dismiss="modal">Annuler</button>
-          <a class="btn btn-primary" href="logout">Déconnexion</a>
-        </div>
+<footer class="site-footer">
+      <div class="text-center">
+        <p>
+          &copy; Copyrights <strong>SOLUTION PARFAITE "GestEcole"<br/></strong>
+        </p>
+        <a href="index.html#" class="go-top">
+          <i class="fa fa-angle-up"></i>
+          </a>
       </div>
-    </div>
-  </div>
+    </footer>
+    <!--footer end-->
+  </section>
 
-  <!-- Bootstrap core JavaScript-->
-  <script src="assets/vendor/jquery/jquery.min.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <!-- js placed at the end of the document so the pages load faster -->
+  <script src="assets/lib/jquery/jquery.min.js"></script>
 
-  <!-- Core plugin JavaScript-->
-  <script src="assets/vendor/jquery-easing/jquery.easing.min.js"></script>
+  <script src="assets/lib/bootstrap/js/bootstrap.min.js"></script>
+  <script class="include" type="text/javascript" src="assets/lib/jquery.dcjqaccordion.2.7.js"></script>
+  <script src="assets/lib/jquery.scrollTo.min.js"></script>
+  <script src="assets/lib/jquery.nicescroll.js" type="text/javascript"></script>
+  <script src="assets/lib/jquery.sparkline.js"></script>
+  <!--common script for all pages-->
+  <script src="assets/lib/common-scripts.js"></script>
+  <script type="text/javascript" src="assets/lib/gritter/js/jquery.gritter.js"></script>
+  <script type="text/javascript" src="assets/lib/gritter-conf.js"></script>
+  <!--script for this page-->
+  <script src="assets/lib/sparkline-chart.js"></script>
+  <script src="assets/lib/zabuto_calendar.js"></script>
+  <script type="application/javascript">
+    $(document).ready(function() {
+      $("#date-popover").popover({
+        html: true,
+        trigger: "manual"
+      });
+      $("#date-popover").hide();
+      $("#date-popover").click(function(e) {
+        $(this).hide();
+      });
 
-  <!-- Custom scripts for all pages-->
-  <script src="assets/js/sb-admin-2.min.js"></script>
+      $("#my-calendar").zabuto_calendar({
+        action: function() {
+          return myDateFunction(this.id, false);
+        },
+        action_nav: function() {
+          return myNavFunction(this.id);
+        },
+        ajax: {
+          url: "show_data.php?action=1",
+          modal: true
+        },
+        legend: [{
+            type: "text",
+            label: "Special event",
+            badge: "00"
+          },
+          {
+            type: "block",
+            label: "Regular event",
+          }
+        ]
+      });
+    });
 
-  <!-- Page level plugins -->
-  <script src="assets/vendor/datatables/jquery.dataTables.min.js"></script>
-  <script src="assets/vendor/datatables/dataTables.bootstrap4.min.js"></script>
-
-  <!-- Page level custom scripts -->
-  <script src="assets/js/demo/datatables-demo.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-
-
+    function myNavFunction(id) {
+      $("#date-popover").hide();
+      var nav = $("#" + id).data("navigation");
+      var to = $("#" + id).data("to");
+      console.log('nav ' + nav + ' to: ' + to.month + '/' + to.year);
+    }
+  </script>
 </body>
 
 </html>

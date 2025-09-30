@@ -2,91 +2,74 @@
 <html lang="fr">
 
 <head>
-
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="">
-  <meta name="author" content="">
+  <link rel="icon" href="assets/img/im5.jpg" type="image/jpg">
+  <meta name="author" content="Dashboard">
+  <meta name="keyword" content="Dashboard, Bootstrap, Admin, Template, Theme, Responsive, Fluid, Retina">
+  <title>GestEcole</title>
 
-  <title>MPB-DACSPH - Login</title>
+  <!-- Favicons -->
+  <link href="img/favicon.png" rel="icon">
+  <link href="img/apple-touch-icon.png" rel="apple-touch-icon">
 
-  <!-- Custom fonts for this template-->
-  <link href="assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
-  <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
-
-  <!-- Custom styles for this template-->
-  <link href="assets/css/sb-admin-2.css" rel="stylesheet">
-
+  <!-- Bootstrap core CSS -->
+  <link href="assets/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <!--external css-->
+  <link href="assets/lib/font-awesome/css/font-awesome.css" rel="stylesheet" />
+  <!-- Custom styles for this template -->
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/style-responsive.css" rel="stylesheet">
+  
 </head>
 
-<body class="bg-gradient-primary">
+<body>
+  <div id="login-page">
+    <div class="container">
+      <form class="form-login" action="" method="POST">
+        <h2 class="form-login-heading">Se connecter</h2>
+        <div class="login-wrap">
+          <input type="text" id="nom_user_con" name="nom_user_con" class="form-control" placeholder="LOGIN" autofocus required="">
+          <br>
+          <input type="password" class="form-control" id="mot_de_passe_con" name="mot_de_passe_con" placeholder="Mot de passe" required=""><br>
+          <button class="btn btn-theme btn-block" name="formConnect" type="submit"><i class="fa fa-lock"></i>&nbsp;&nbsp;Connexion</button>
+          
+          <?php 
+          //$date =$ECOLE[0]["DATE_REABON"]-date('Y-m-d');
+          $firstDate  = new DateTime(date('Y-m-d'));
+          $secondDate = new DateTime($ECOLE[0]["DATE_REABON"]);
+          $date = $firstDate->diff($secondDate);
+        
+             if ( $date->d <= 10 AND $ECOLE[0]['TYPE'] <= 2 AND $ECOLE[0]["DATE_REABON"] < date('Y-m-d') ) {
+                echo'<h4 class="alert" style= "color:red;"><b>'."IL VOUS RESTE ".$date->d." JOUR(S) POUR VOUS REABONNER"."</b></h4>"   ;
+              }
+           ?>
+          <hr>
+          <?php 
+             if (isset($erreur)) {
 
-  <div class="container">
-
-    <!-- Outer Row -->
-    <div class="row justify-content-center">
-
-      <div class="col-xl-10 col-lg-12 col-md-9">
-
-        <div class="card o-hidden border-0 shadow-lg my-5">
-          <div class="card-body p-0">
-            <!-- Nested Row within Card Body -->
-            <div class="row">
-              <div class="col-lg-5 d-none d-lg-block bg-login-image"></div>
-              <div class="col-lg-7">
-                <div class="p-5">
-                  <div class="text-center">
-                    <h1 class="h4 text-gray-900 mb-4">AKWABA SUR GAAMPB <img width="130px" src="assets/fichier/images/logoPort-bouetSoleil.gif"></h1>
-                  </div>
-                  <form class="user" method="post">
-                    <div class="form-group">
-                      <input type="text" class="form-control form-control-user" id="nom_user_con" name="nom_user_con" aria-describedby="emailHelp" placeholder="Nom UtIlisateur" value="<?php if(isset($nom_user_con)) { echo $nom_user_con; }?>">
-                    </div>
-                    <div class="form-group">
-                      <input type="password" class="form-control form-control-user" id="mot_de_passe_con" name="mot_de_passe_con" placeholder="Mot de Passe">
-                    </div>
-                    <input type="submit"  class="btn btn-primary btn-user btn-block" name="formConnect" value="Se Connecter">
-                    <hr>
-                  </form>
-                  <div class="text-center">
-                    <span style="color: red" class="" href="#"></span>
-                  </div>
-                                       <?php 
-                          if (isset($erreur)) {
-                        echo'<div class="alert alert-danger">'.$erreur."</div>"   ;
-                           }
-                          ?>
-                  <div class="text-center">
-                    <span class="small" href="#"></span>
-                  </div>
-                  <hr>
-                  <div class="text-center">
-                    <span style="color: red" class="" href="#">Pour une vie associative plus dynamique <br>  à Port-Bouët</span>
-                  </div>                  
-                </div>
-              </div>
-            </div>
+                echo'<div class="alert alert-danger">'.$erreur."</div>" ;
+              }
+           ?>
+          <div class="registration">
+          <?=$ECOLE[0]["NOM_ECOLE"] ?><br/>
           </div>
         </div>
-
-      </div>
-
+      </form>
     </div>
-
   </div>
-
-  <!-- Bootstrap core JavaScript-->
-  <script src="assets/vendor/jquery/jquery.min.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-
-  <!-- Core plugin JavaScript-->
-  <script src="assets/vendor/jquery-easing/jquery.easing.min.js"></script>
-
-  <!-- Custom scripts for all pages-->
-  <script src="js/sb-admin-2.min.js"></script>
-
+  <!-- js placed at the end of the document so the pages load faster -->
+  <script src="assets/lib/jquery/jquery.min.js"></script>
+  <script src="assets/lib/bootstrap/js/bootstrap.min.js"></script>
+  <!--BACKSTRETCH-->
+  <!-- You can use an image of whatever size. This script will stretch to fit in any screen size.-->
+  <script type="text/javascript" src="assets/lib/jquery.backstretch.min.js"></script>
+  <script>
+    $.backstretch("assets/img/4.png", {
+      speed: 500
+    });
+  </script>
 </body>
 
 </html>

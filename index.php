@@ -1,4 +1,13 @@
 <?php
+/**
+ * webroot folder
+ */
+define("WEBROOT", dirname(__FILE__));
+
+/**
+ * root folder
+ */
+define("ROOT", dirname(WEBROOT));
 
 
 include_once '_config/config.php';
@@ -6,6 +15,7 @@ include_once '_functions/functions.php';
 include_once '_classes/Autoloader.php';
 Autoloader::register();
 include_once '_config/db.php';
+include_once './TCPDF/tcpdf.php';
 
 
 if(isset($_GET['page']) AND !empty($_GET['page'])) {

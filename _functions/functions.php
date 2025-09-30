@@ -9,9 +9,9 @@ function str_secur($string)
 
 function debug($var)
 {
-  echo '<pre>';
-  var_dump($var);
-  echo '</pre>';
+ echo '<pre>';
+ var_dump($var);
+ echo'</pre>';
 }
 
 
@@ -20,17 +20,49 @@ function redirect($location)
   return header("Location: $location");
 }
 
-function uploadFile($name, $code_association, $uploadDirectory)
-{
-  $uploadFile = $uploadDirectory . $_FILES[$name]['name']; {
-    if ($_FILES[$name]['name'] != "") {
-      if(move_uploaded_file($_FILES[$name]['tmp_name'], $uploadFile)){
-              Document::AJOUT_DOCUMENT("1", $code_association, $uploadDirectory);
-      }else{
-        return false;
-      }
-    } else {
-      Document::AJOUT_DOCUMENT("2", $code_association, "");
-    }
-  }
+function anneescolaire(){
+
+	$date = date("m");
+	if ($date>=7)
+	{
+	return date("Y")."-".(date("Y")+1);
+
+	} else{
+
+	return (date("Y")-1)."-".date("Y"); 
+	}
 }
+	function dateDuJour(){
+
+            setlocale(LC_TIME, 'fr', 'fr_FR', 'fr_FR.ISO8859-1');
+             echo strftime("%A %d %B %Y.");
+	}
+
+	function dateEntree(){
+
+		 return date("d-m-Y");
+}
+
+	function scolaire(){
+
+		$date = date("m");
+		if ($date >= 7)
+		{
+		echo	date("Y")." - ".(date("Y")+1);
+	
+		} else{
+	
+	echo	(date("Y")-1)." - ".date("Y"); 
+		}
+	}
+
+	function info(){
+
+		$mois = date("m");
+		if ($mois == 7 )
+		{
+		echo	"Faites le bilan de l'année car nous passerons à l'année scolaire suivante en Août Merci";
+	
+		} 
+	}
+
